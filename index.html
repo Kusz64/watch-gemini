@@ -5,159 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Gemini Watch</title>
   <style>
-    :root {
-      --fs: 24px; --bright: 1;
-      --bg: #000000; --card: #0c0f14; --card-2: #161b24; --border: #2a3140;
-      --text: #ffffff; --muted: #a6b0c2; --q-color: #8ab4f8;
-      --accent: #1a73e8; --accent-soft: #13284d; --accent-border: #4d90fe; --accent-text: #ffffff;
-      --pro-bg: #29194a; --pro-border: #a855f7; --pro-text: #f3e8ff;
-      --fast-bg: #3b2608; --fast-border: #f59e0b; --fast-text: #fef3c7;
-      --lock-bg: #0d3645; --lock-border: #22d3ee; --lock-text: #cffafe;
-      --ok-bg: #0c3d2c; --ok-border: #22c55e; --ok-text: #dcfce7;
-      --err-bg: #4c1414; --err-border: #ef4444; --err-text: #fee2e2;
-      --warn-bg: #453008; --warn-border: #f59e0b; --warn-text: #fef3c7;
-      --pill-bg: #1b202b; --pill-text: #f8fafc;
-      --label-sim: #7dd3fc; --label-dif: #fdba74; --label-gen: #93c5fd;
+    :root{
+      --fs:24px;--bright:1;--bg:#000;--card:#0c0f14;--card-2:#161b24;--border:#2a3140;
+      --text:#fff;--muted:#a6b0c2;--q-color:#8ab4f8;--accent:#1a73e8;--accent-soft:#13284d;
+      --accent-border:#4d90fe;--accent-text:#fff;--pro-bg:#29194a;--pro-border:#a855f7;--pro-text:#f3e8ff;
+      --fast-bg:#3b2608;--fast-border:#f59e0b;--fast-text:#fef3c7;--lock-bg:#0d3645;--lock-border:#22d3ee;--lock-text:#cffafe;
+      --ok-bg:#0c3d2c;--ok-border:#22c55e;--ok-text:#dcfce7;--err-bg:#4c1414;--err-border:#ef4444;--err-text:#fee2e2;
+      --warn-bg:#453008;--warn-border:#f59e0b;--warn-text:#fef3c7;--pill-bg:#1b202b;--pill-text:#f8fafc;
+      --label-sim:#7dd3fc;--label-dif:#fdba74;--label-gen:#93c5fd;
     }
-    html[data-theme="graphite"] {
-      --bg: #0c0e13; --card: #181c25; --card-2: #232938; --border: #364054;
-      --text: #f8fafc; --muted: #a8b4c9; --pill-bg: #242b3a;
+    html[data-theme="graphite"]{--bg:#0c0e13;--card:#181c25;--card-2:#232938;--border:#364054;--text:#f8fafc;--muted:#a8b4c9;--pill-bg:#242b3a;}
+    html[data-theme="amber"]{
+      --bg:#000;--card:#0f0b06;--card-2:#1b140b;--border:#3d2c16;--text:#f7d399;--muted:#c2995d;--q-color:#f8be64;
+      --accent:#b86b14;--accent-soft:#2e1c07;--accent-border:#e08a24;--accent-text:#fff3dd;--pro-bg:#2d1b0a;--pro-border:#e69c3a;--pro-text:#fde7c2;
+      --fast-bg:#261a08;--fast-border:#c98622;--fast-text:#f7d399;--lock-bg:#291e0b;--lock-border:#e0a63b;--lock-text:#fde6b8;
+      --ok-bg:#1e2d14;--ok-border:#76b54b;--ok-text:#e4f7d0;--err-bg:#3e1610;--err-border:#e0564f;--err-text:#ffd6cc;
+      --warn-bg:#382508;--warn-border:#e0a024;--warn-text:#fde6b4;--pill-bg:#1d150c;--pill-text:#f7d399;
+      --label-sim:#ecc075;--label-dif:#f2994a;--label-gen:#f7d399;
     }
-    html[data-theme="amber"] {
-      --bg: #000000; --card: #0f0b06; --card-2: #1b140b; --border: #3d2c16;
-      --text: #f7d399; --muted: #c2995d; --q-color: #f8be64;
-      --accent: #b86b14; --accent-soft: #2e1c07; --accent-border: #e08a24; --accent-text: #fff3dd;
-      --pro-bg: #2d1b0a; --pro-border: #e69c3a; --pro-text: #fde7c2;
-      --fast-bg: #261a08; --fast-border: #c98622; --fast-text: #f7d399;
-      --lock-bg: #291e0b; --lock-border: #e0a63b; --lock-text: #fde6b8;
-      --ok-bg: #1e2d14; --ok-border: #76b54b; --ok-text: #e4f7d0;
-      --err-bg: #3e1610; --err-border: #e0564f; --err-text: #ffd6cc;
-      --warn-bg: #382508; --warn-border: #e0a024; --warn-text: #fde6b4;
-      --pill-bg: #1d150c; --pill-text: #f7d399;
-      --label-sim: #ecc075; --label-dif: #f2994a; --label-gen: #f7d399;
+    html[data-theme="light"]{
+      --bg:#eef2f7;--card:#fff;--card-2:#e5ecf6;--border:#bcc9dc;--text:#0f172a;--muted:#475569;--q-color:#1558b8;
+      --accent:#1a73e8;--accent-soft:#dbeafe;--accent-border:#2563eb;--accent-text:#103a8c;--pro-bg:#f3e8ff;--pro-border:#9333ea;--pro-text:#581c87;
+      --fast-bg:#fef3c7;--fast-border:#d97706;--fast-text:#78350f;--lock-bg:#cffafe;--lock-border:#0891b2;--lock-text:#164e63;
+      --ok-bg:#dcfce7;--ok-border:#16a34a;--ok-text:#14532d;--err-bg:#fee2e2;--err-border:#dc2626;--err-text:#7f1d1d;
+      --warn-bg:#fef3c7;--warn-border:#d97706;--warn-text:#78350f;--pill-bg:#dde5f0;--pill-text:#0f172a;
+      --label-sim:#0369a1;--label-dif:#c2410c;--label-gen:#1d4ed8;
     }
-    html[data-theme="light"] {
-      --bg: #eef2f7; --card: #ffffff; --card-2: #e5ecf6; --border: #bcc9dc;
-      --text: #0f172a; --muted: #475569; --q-color: #1558b8;
-      --accent: #1a73e8; --accent-soft: #dbeafe; --accent-border: #2563eb; --accent-text: #103a8c;
-      --pro-bg: #f3e8ff; --pro-border: #9333ea; --pro-text: #581c87;
-      --fast-bg: #fef3c7; --fast-border: #d97706; --fast-text: #78350f;
-      --lock-bg: #cffafe; --lock-border: #0891b2; --lock-text: #164e63;
-      --ok-bg: #dcfce7; --ok-border: #16a34a; --ok-text: #14532d;
-      --err-bg: #fee2e2; --err-border: #dc2626; --err-text: #7f1d1d;
-      --warn-bg: #fef3c7; --warn-border: #d97706; --warn-text: #78350f;
-      --pill-bg: #dde5f0; --pill-text: #0f172a;
-      --label-sim: #0369a1; --label-dif: #c2410c; --label-gen: #1d4ed8;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; overflow-x: hidden; }
-    #dimOverlay { position: fixed; inset: 0; background: #000; pointer-events: none; z-index: 9999; opacity: calc(1 - var(--bright)); transition: opacity 0.2s ease; }
-    .shell { max-width: 680px; margin: 0 auto; padding: 20px 7.5% 100px; min-height: 100vh; }
-    @media (min-width: 600px) { .shell { padding: 26px 28px 100px; } }
-    .top-status-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
-    .top-status { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--text); background: var(--card); border: 2px solid var(--border); border-radius: 999px; padding: 6px 15px; cursor: pointer; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
-    .dot.ok { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.7); }
-    .dot.warn { background: #f59e0b; }
-    #deckSection { margin-bottom: 12px; scroll-margin-top: 12px; }
-    .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
-    .nav-btn { width: 50px; height: 46px; border-radius: 999px; background: var(--pill-bg); border: 2px solid var(--border); color: var(--text); font-size: 21px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-    .nav-btn:disabled { opacity: 0.25; }
-    .counter-btn { background: var(--card); border: 2px solid var(--border); color: var(--text); font-size: 18px; font-weight: 800; padding: 9px 18px; border-radius: 999px; min-width: 96px; }
-    .index-drawer { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 8px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .index-item { width: 100%; text-align: left; background: var(--card-2); border: 2px solid transparent; color: var(--text); border-radius: 15px; padding: 11px 13px; font-size: 16px; font-weight: 700; line-height: 1.28; }
-    .index-item.active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-text); }
-    .index-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .card { background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 14px 13px; touch-action: pan-y; position: relative; overflow: hidden; }
-    @keyframes slideLeft { from { opacity: 0.35; transform: translateX(26px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideRight { from { opacity: 0.35; transform: translateX(-26px); } to { opacity: 1; transform: translateX(0); } }
-    .anim-left { animation: slideLeft 0.18s ease-out; }
-    .anim-right { animation: slideRight 0.18s ease-out; }
-    .card-top { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .tag { font-size: 15px; font-weight: 800; color: var(--text); background: var(--card-2); border: 1.5px solid var(--border); border-radius: 999px; padding: 4px 12px; }
-    .view-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
-    .tab-btn { flex: 1; max-width: 108px; padding: 9px 10px; font-size: 17px; font-weight: 800; border-radius: 16px; background: var(--card-2); border: 2px solid var(--border); color: var(--muted); }
-    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
-    .q { font-size: calc(var(--fs) - 3px); font-weight: 700; color: var(--q-color); margin-bottom: 10px; line-height: 1.26; text-align: center; word-wrap: break-word; }
-    .card-img-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
-    .card-img { max-width: 100%; max-height: 150px; border-radius: 14px; border: 1.5px solid var(--border); object-fit: contain; }
-    .verdict { background: var(--ok-bg); border: 2px solid var(--ok-border); color: var(--ok-text); border-radius: 17px; padding: 11px 12px; margin-bottom: 12px; font-size: calc(var(--fs) + 1px); font-weight: 900; text-align: center; line-height: 1.24; word-wrap: break-word; }
-    .verdict.false { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-    .verdict.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-    .answer-body { font-size: var(--fs); font-weight: 500; color: var(--text); line-height: 1.38; word-wrap: break-word; }
-    .ans-line { margin: 0 0 9px; }
-    .ans-line:last-child { margin-bottom: 0; }
-    .badge-v, .badge-f { display: inline-block; font-size: 0.85em; font-weight: 900; padding: 2px 8px; border-radius: 9px; margin-right: 6px; vertical-align: baseline; }
-    .badge-v { background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--ok-text); }
-    .badge-f { background: var(--err-bg); border: 1.5px solid var(--err-border); color: var(--err-text); }
-    .sec-lbl { font-weight: 800; color: var(--label-gen); margin-right: 4px; }
-    .sec-lbl.sim { color: var(--label-sim); }
-    .sec-lbl.dif { color: var(--label-dif); }
-    .pulse-wrap { padding: 14px 4px; text-align: center; }
-    .pulse-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--card-2), var(--accent), #22c55e, var(--card-2)); background-size: 220% 100%; animation: shimmer 1.15s linear infinite; margin-bottom: 10px; }
-    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-    .pulse-txt { font-size: 18px; color: var(--muted); font-weight: 700; }
-    .src { margin-top: 12px; padding-top: 9px; border-top: 1.5px solid var(--border); font-size: 15.5px; font-weight: 700; color: var(--ok-border); line-height: 1.3; word-wrap: break-word; }
-    .err { color: var(--err-border); font-weight: 700; }
-    .card-actions { display: flex; gap: 9px; margin-top: 13px; }
-    .act-btn { flex: 1; height: 50px; border-radius: 18px; font-size: 18px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--card-2); border: 2px solid var(--border); color: var(--text); }
-    .act-btn.pro { background: var(--pro-bg); border-color: var(--pro-border); color: var(--pro-text); }
-    .act-btn.short { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
-    .act-btn:disabled { opacity: 0.4; }
-    .h-rail { display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 5px 4px 7px; margin: 6px 0 0; }
-    .h-rail::-webkit-scrollbar { display: none; }
-    @media (min-width: 600px) { .h-rail { flex-wrap: wrap; justify-content: center; overflow-x: visible; } }
-    .rail-item { flex: 0 0 auto; scroll-snap-align: center; }
-    .icon-tile { min-width: 62px; height: 56px; padding: 0 14px; border-radius: 20px; font-size: 23px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--pill-bg); border: 2px solid var(--border); color: var(--pill-text); white-space: nowrap; }
-    .tile-num { font-size: 19px; font-weight: 900; }
-    .icon-tile.src-on { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .icon-tile.src-empty { border-color: var(--warn-border); color: var(--warn-text); }
-    .icon-tile.mod-fast { background: var(--fast-bg); border-color: var(--fast-border); color: var(--fast-text); }
-    .icon-tile.mod-pro { background: var(--pro-bg); border-color: var(--pro-border); color: var(--pro-text); }
-    .icon-tile.fmt-auto { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
-    .icon-tile.fmt-lock { background: var(--lock-bg); border-color: var(--lock-border); color: var(--lock-text); }
-    .icon-tile.open { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
-    .icon-tile.danger { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-    .hint { font-size: 19px; font-weight: 600; color: var(--muted); text-align: center; margin: 8px 0 12px; line-height: 1.32; background: var(--card); border: 2px dashed var(--border); border-radius: 22px; padding: 16px 12px; }
-    textarea, input[type="text"], input[type="password"] { width: 100%; padding: 14px; border: 2px solid var(--border); border-radius: 20px; background: var(--card); color: var(--text); font-size: 21px; font-family: inherit; line-height: 1.3; margin: 8px 0; outline: none; }
-    textarea:focus, input:focus { border-color: var(--accent); }
-    button { border: none; border-radius: 24px; font-weight: 800; cursor: pointer; font-family: inherit; }
-    button:active { transform: scale(0.96); }
-    .send-row { display: flex; gap: 8px; align-items: stretch; margin: 4px 0 8px; }
-    .big-btn { width: 100%; min-height: 58px; padding: 14px; font-size: 22px; font-weight: 900; background: var(--accent); color: #fff; margin: 4px 0 8px; border-radius: 24px; }
-    .send-row .big-btn { flex: 1; margin: 0; }
-    .big-btn:disabled { opacity: 0.45; }
-    .cam-btn { min-width: 56px; min-height: 58px; padding: 0 12px; border-radius: 22px; font-size: 24px; background: var(--pill-bg); border: 2px solid var(--border); color: var(--pill-text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .cam-btn.has-img { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .img-preview-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 2px solid var(--ok-border); border-radius: 18px; padding: 8px 12px; margin: 4px 0 8px; }
-    .img-preview-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .img-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
-    .img-name { font-size: 15px; font-weight: 700; color: var(--ok-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .img-del-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--err-bg); border: 2px solid var(--err-border); color: var(--err-text); font-size: 17px; font-weight: 900; flex-shrink: 0; }
-    .pill { min-height: 48px; padding: 10px 16px; font-size: 18px; font-weight: 800; background: var(--pill-bg); color: var(--pill-text); border: 2px solid var(--border); border-radius: 20px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .pill.on { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
-    .pill.accent { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
-    .drawer { background: var(--card); border: 2px solid var(--border); border-radius: 22px; padding: 12px 10px; margin-top: 10px; }
-    .drawer-title { font-size: 14px; font-weight: 800; color: var(--muted); text-align: center; margin: 4px 0 7px; letter-spacing: 0.3px; }
-    .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-    .font-readout { font-size: 20px; font-weight: 900; color: var(--text); min-width: 54px; text-align: center; }
-    details { margin-top: 20px; color: var(--muted); font-size: 16px; border-top: 1.5px solid var(--border); padding-top: 12px; }
-    summary { padding: 13px 16px; cursor: pointer; text-align: center; font-size: 18px; font-weight: 800; color: var(--text); background: var(--card); border: 2px solid var(--border); border-radius: 20px; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    .panel { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 14px; margin-top: 12px; }
-    .panel h3 { margin: 0 0 8px; font-size: 18px; color: var(--q-color); }
-    .doc-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 600; color: var(--text); word-break: break-word; }
-    .del-btn { background: var(--err-bg); border: 2px solid var(--err-border); color: var(--err-text); padding: 8px 13px; font-size: 15px; border-radius: 14px; flex-shrink: 0; }
-    .status { font-size: 16px; font-weight: 700; color: var(--q-color); margin: 8px 0; text-align: center; }
-    .small-note { font-size: 14.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; }
-    #fabBtn { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--accent); color: #fff; font-size: 17px; font-weight: 900; padding: 10px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 4px 18px rgba(0,0,0,0.65); display: none; }
-    #fabBtn.show { display: inline-flex; align-items: center; gap: 6px; }
-    .hidden { display: none !important; }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;}
+    #dimOverlay{position:fixed;inset:0;background:#000;pointer-events:none;z-index:9999;opacity:calc(1 - var(--bright));transition:opacity .2s ease;}
+    .shell{max-width:680px;margin:0 auto;padding:18px 7.5% 100px;min-height:100vh;}
+    @media(min-width:600px){.shell{padding:26px 28px 100px;}}
+    .top-status-wrap{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;}
+    .top-status{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--text);background:var(--card);border:2px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;}
+    .sync-now-btn{width:40px;height:38px;border-radius:50%;background:var(--card);border:2px solid var(--border);color:var(--text);font-size:18px;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+    @keyframes spin360{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    .sync-now-btn.spinning{animation:spin360 .8s linear infinite;border-color:var(--accent-border);}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex-shrink:0;}
+    .dot.ok{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7);}
+    .dot.warn{background:#f59e0b;}
+    #deckSection{margin-bottom:12px;scroll-margin-top:12px;}
+    .pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
+    .nav-btn{width:50px;height:46px;border-radius:999px;background:var(--pill-bg);border:2px solid var(--border);color:var(--text);font-size:21px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+    .nav-btn:disabled{opacity:.25;}
+    .counter-btn{background:var(--card);border:2px solid var(--border);color:var(--text);font-size:18px;font-weight:800;padding:9px 18px;border-radius:999px;min-width:96px;}
+    .index-drawer{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:8px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;}
+    .index-item{width:100%;text-align:left;background:var(--card-2);border:2px solid transparent;color:var(--text);border-radius:15px;padding:11px 13px;font-size:16px;font-weight:700;line-height:1.28;}
+    .index-item.active{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-text);}
+    .index-sub{display:block;font-size:14px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .card{background:var(--card);border:2px solid var(--border);border-radius:24px;padding:14px 13px;touch-action:pan-y;position:relative;overflow:hidden;}
+    @keyframes slideLeft{from{opacity:.35;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes slideRight{from{opacity:.35;transform:translateX(-26px);}to{opacity:1;transform:translateX(0);}}
+    .anim-left{animation:slideLeft .18s ease-out;}
+    .anim-right{animation:slideRight .18s ease-out;}
+    .card-top{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+    .tag{font-size:15px;font-weight:800;color:var(--text);background:var(--card-2);border:1.5px solid var(--border);border-radius:999px;padding:4px 12px;}
+    .view-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:10px;}
+    .tab-btn{flex:1;max-width:108px;padding:9px 10px;font-size:17px;font-weight:800;border-radius:16px;background:var(--card-2);border:2px solid var(--border);color:var(--muted);}
+    .tab-btn.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
+    .q{font-size:calc(var(--fs) - 3px);font-weight:700;color:var(--q-color);margin-bottom:10px;line-height:1.26;text-align:center;word-wrap:break-word;}
+    .card-img-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;}
+    .card-img{max-width:100%;max-height:180px;border-radius:14px;border:2px solid var(--border);object-fit:contain;cursor:pointer;}
+    .card-img.expanded{max-height:460px;}
+    .verdict{background:var(--ok-bg);border:2px solid var(--ok-border);color:var(--ok-text);border-radius:17px;padding:11px 12px;margin-bottom:12px;font-size:calc(var(--fs) + 1px);font-weight:900;text-align:center;line-height:1.24;word-wrap:break-word;}
+    .verdict.false{background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);}
+    .verdict.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text);}
+    .answer-body{font-size:var(--fs);font-weight:500;color:var(--text);line-height:1.38;word-wrap:break-word;}
+    .ans-line{margin:0 0 9px;}
+    .ans-line:last-child{margin-bottom:0;}
+    .badge-v,.badge-f{display:inline-block;font-size:.85em;font-weight:900;padding:2px 8px;border-radius:9px;margin-right:6px;vertical-align:baseline;}
+    .badge-v{background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok-text);}
+    .badge-f{background:var(--err-bg);border:1.5px solid var(--err-border);color:var(--err-text);}
+    .sec-lbl{font-weight:800;color:var(--label-gen);margin-right:4px;}
+    .sec-lbl.sim{color:var(--label-sim);}
+    .sec-lbl.dif{color:var(--label-dif);}
+    .pulse-wrap{padding:14px 4px;text-align:center;}
+    .pulse-bar{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--card-2),var(--accent),#22c55e,var(--card-2));background-size:220% 100%;animation:shimmer 1.15s linear infinite;margin-bottom:10px;}
+    @keyframes shimmer{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+    .pulse-txt{font-size:18px;color:var(--muted);font-weight:700;}
+    .src{margin-top:12px;padding-top:9px;border-top:1.5px solid var(--border);font-size:15.5px;font-weight:700;color:var(--ok-border);line-height:1.3;word-wrap:break-word;}
+    .err{color:var(--err-border);font-weight:700;}
+    .card-actions{display:flex;gap:9px;margin-top:13px;}
+    .act-btn{flex:1;height:50px;border-radius:18px;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card-2);border:2px solid var(--border);color:var(--text);}
+    .act-btn.pro{background:var(--pro-bg);border-color:var(--pro-border);color:var(--pro-text);}
+    .act-btn.short{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
+    .act-btn:disabled{opacity:.4;}
+    .h-rail{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5px 4px 7px;margin:6px 0 0;}
+    .h-rail::-webkit-scrollbar{display:none;}
+    @media(min-width:600px){.h-rail{flex-wrap:wrap;justify-content:center;overflow-x:visible;}}
+    .rail-item{flex:0 0 auto;scroll-snap-align:center;}
+    .icon-tile{min-width:62px;height:56px;padding:0 14px;border-radius:20px;font-size:23px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pill-bg);border:2px solid var(--border);color:var(--pill-text);white-space:nowrap;}
+    .tile-num{font-size:19px;font-weight:900;}
+    .icon-tile.src-on{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);}
+    .icon-tile.src-empty{border-color:var(--warn-border);color:var(--warn-text);}
+    .icon-tile.mod-fast{background:var(--fast-bg);border-color:var(--fast-border);color:var(--fast-text);}
+    .icon-tile.mod-pro{background:var(--pro-bg);border-color:var(--pro-border);color:var(--pro-text);}
+    .icon-tile.fmt-auto{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
+    .icon-tile.fmt-lock{background:var(--lock-bg);border-color:var(--lock-border);color:var(--lock-text);}
+    .icon-tile.open{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
+    .icon-tile.danger{background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);}
+    .hint{font-size:19px;font-weight:600;color:var(--muted);text-align:center;margin:8px 0 12px;line-height:1.32;background:var(--card);border:2px dashed var(--border);border-radius:22px;padding:16px 12px;}
+    textarea,input[type="text"],input[type="password"]{width:100%;padding:14px;border:2px solid var(--border);border-radius:20px;background:var(--card);color:var(--text);font-size:21px;font-family:inherit;line-height:1.3;margin:8px 0;outline:none;}
+    textarea:focus,input:focus{border-color:var(--accent);}
+    button{border:none;border-radius:24px;font-weight:800;cursor:pointer;font-family:inherit;}
+    button:active{transform:scale(.96);}
+    .send-row{display:flex;gap:7px;align-items:stretch;margin:4px 0 8px;}
+    .big-btn{width:100%;min-height:58px;padding:14px;font-size:21px;font-weight:900;background:var(--accent);color:#fff;margin:4px 0 8px;border-radius:24px;}
+    .send-row .big-btn{flex:1;margin:0;padding:12px 10px;}
+    .big-btn:disabled{opacity:.45;}
+    .cam-btn{min-width:52px;min-height:58px;padding:0 10px;border-radius:20px;font-size:22px;background:var(--pill-bg);border:2px solid var(--border);color:var(--pill-text);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;}
+    .cam-btn.has-img{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);}
+    .cam-badge{position:absolute;top:-4px;right:-4px;background:#22c55e;color:#000;font-size:11px;font-weight:900;min-width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;}
+    .img-preview-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:2px solid var(--ok-border);border-radius:18px;padding:8px 10px;margin:4px 0 8px;}
+    .img-preview-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1;}
+    .img-thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;}
+    .img-name{font-size:14.5px;font-weight:700;color:var(--ok-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .img-del-btn{width:38px;height:38px;border-radius:50%;background:var(--err-bg);border:2px solid var(--err-border);color:var(--err-text);font-size:17px;font-weight:900;flex-shrink:0;}
+    .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px;}
+    .photo-card{background:var(--card-2);border:2px solid var(--border);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+    .photo-card.selected{border-color:var(--ok-border);background:var(--ok-bg);}
+    .photo-card img{width:100%;height:92px;object-fit:cover;border-radius:11px;}
+    .photo-card-time{font-size:12px;font-weight:700;color:var(--muted);}
+    .photo-viewer{margin-top:10px;background:var(--card-2);border:2px solid var(--accent-border);border-radius:18px;padding:10px;text-align:center;}
+    .photo-viewer img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin-bottom:8px;}
+    .pill{min-height:48px;padding:10px 16px;font-size:18px;font-weight:800;background:var(--pill-bg);color:var(--pill-text);border:2px solid var(--border);border-radius:20px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+    .pill.on{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-border);}
+    .pill.accent{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-border);}
+    .drawer{background:var(--card);border:2px solid var(--border);border-radius:22px;padding:12px 10px;margin-top:10px;}
+    .drawer-title{font-size:14px;font-weight:800;color:var(--muted);text-align:center;margin:4px 0 7px;letter-spacing:.3px;}
+    .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:6px;}
+    .font-readout{font-size:20px;font-weight:900;color:var(--text);min-width:54px;text-align:center;}
+    details{margin-top:20px;color:var(--muted);font-size:16px;border-top:1.5px solid var(--border);padding-top:12px;}
+    summary{padding:13px 16px;cursor:pointer;text-align:center;font-size:18px;font-weight:800;color:var(--text);background:var(--card);border:2px solid var(--border);border-radius:20px;list-style:none;}
+    summary::-webkit-details-marker{display:none;}
+    .panel{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:14px;margin-top:12px;}
+    .panel h3{margin:0 0 8px;font-size:18px;color:var(--q-color);}
+    .doc-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:16px;font-weight:600;color:var(--text);word-break:break-word;}
+    .del-btn{background:var(--err-bg);border:2px solid var(--err-border);color:var(--err-text);padding:8px 13px;font-size:15px;border-radius:14px;flex-shrink:0;}
+    .status{font-size:16px;font-weight:700;color:var(--q-color);margin:8px 0;text-align:center;}
+    .small-note{font-size:14.5px;color:var(--muted);margin:4px 0 8px;line-height:1.4;}
+    #fabBtn{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:40;background:var(--accent);color:#fff;font-size:17px;font-weight:900;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.25);box-shadow:0 4px 18px rgba(0,0,0,.65);display:none;}
+    #fabBtn.show{display:inline-flex;align-items:center;gap:6px;}
+    .hidden{display:none!important;}
   </style>
 </head>
 <body>
   <div id="dimOverlay"></div>
-
   <div class="shell">
     <div id="setupView" class="hidden">
       <div class="hint">🔑 Pega tu API Key de Google AI Studio</div>
@@ -171,54 +164,59 @@
           <span id="statusDot" class="dot warn"></span>
           <span id="topStatusText">📚 0 · ⚡ · 🎯</span>
         </button>
+        <button id="syncNowBtn" class="sync-now-btn" type="button" title="Sincronizar Celular y Reloj">🔄</button>
       </div>
 
       <section id="deckSection">
-        <div id="emptyHint" class="hint">
-          ✏ Escribe o envía 📷/🖼<br>
-          🅰 · ✅ · 📖 · 🆚 · ⚖ · 📝
-        </div>
-
+        <div id="emptyHint" class="hint">✏ Escribe o usa 📷 / 🖼<br>🔄 Sincroniza Celular ↔ Reloj</div>
         <div id="pagerBar" class="pager hidden">
           <button id="prevCardBtn" class="nav-btn" type="button" aria-label="Anterior">◀</button>
           <button id="counterBtn" class="counter-btn" type="button">1 / 1 ▾</button>
           <button id="nextCardBtn" class="nav-btn" type="button" aria-label="Siguiente">▶</button>
         </div>
-
         <div id="indexDrawer" class="index-drawer hidden"></div>
         <div id="activeCard" class="card hidden"></div>
       </section>
 
       <section id="composerSection">
-        <textarea id="promptInput" rows="2" placeholder="Escribir o adjuntar foto 📷..." autocorrect="on" autocapitalize="sentences" spellcheck="true"></textarea>
+        <textarea id="promptInput" rows="2" placeholder="Escribir o adjuntar 📷/🖼..." autocorrect="on" autocapitalize="sentences" spellcheck="true"></textarea>
 
-        <!-- Vista previa de foto adjunta a la pregunta -->
         <div id="imgPreviewBox" class="img-preview-box hidden">
           <div class="img-preview-left">
             <img id="imgThumb" class="img-thumb" alt="Foto">
             <span id="imgLabel" class="img-name">Foto lista</span>
           </div>
+          <button id="sendToWatchOnlyBtn" class="pill" type="button" style="min-height:38px;padding:6px 10px;font-size:14px;" title="Subir foto para verla en el reloj">📲 Al reloj</button>
           <button id="clearImgBtn" class="img-del-btn" type="button" aria-label="Quitar foto">✕</button>
         </div>
 
-        <!-- Inputs ocultos para Cámara directa y Galería -->
         <input id="camPromptInput" type="file" accept="image/*" capture="environment" class="hidden">
         <input id="galPromptInput" type="file" accept="image/*" class="hidden">
 
         <div class="send-row">
-          <button id="camPromptBtn" class="cam-btn" type="button" title="Tomar foto con cámara" aria-label="Cámara">📷</button>
-          <button id="galPromptBtn" class="cam-btn" type="button" title="Elegir foto de galería" aria-label="Galería">🖼</button>
+          <button id="camPromptBtn" class="cam-btn" type="button" title="Cámara directa">📷</button>
+          <button id="galPromptBtn" class="cam-btn" type="button" title="Fotos Celular ↔ Reloj">
+            🖼<span id="cloudPhotoBadge" class="cam-badge hidden">0</span>
+          </button>
           <button id="sendBtn" class="big-btn" type="button">➤ Enviar</button>
         </div>
 
+        <div id="photoDrawer" class="drawer hidden">
+          <div class="drawer-title">🖼 Fotos Celular ↔ Reloj</div>
+          <div class="row">
+            <button id="pickLocalPhotoBtn" class="pill accent" type="button" style="flex:1;font-size:15.5px;">📁 Galería</button>
+            <button id="takeCloudPhotoBtn" class="pill" type="button" style="flex:1;font-size:15.5px;">📷 Cámara</button>
+          </div>
+          <div id="photoViewer" class="photo-viewer hidden"></div>
+          <div id="cloudPhotoGrid" class="photo-grid"></div>
+        </div>
+
         <div id="mainRail" class="h-rail" aria-label="Controles rápidos">
-          <button id="sourcesBtn" class="icon-tile rail-item" type="button" aria-label="Fuentes">
-            <span>📚</span><span id="srcNum" class="tile-num">0</span>
-          </button>
-          <button id="modeBtn" class="icon-tile mod-fast rail-item" type="button" aria-label="Rápido o Pro">⚡</button>
-          <button id="formatBtn" class="icon-tile fmt-auto rail-item" type="button" aria-label="Formato">🎯</button>
-          <button id="displayBtn" class="icon-tile rail-item" type="button" aria-label="Pantalla y brillo">🎨</button>
-          <button id="clearBtn" class="icon-tile danger rail-item" type="button" aria-label="Limpiar">🗑</button>
+          <button id="sourcesBtn" class="icon-tile rail-item" type="button"><span>📚</span><span id="srcNum" class="tile-num">0</span></button>
+          <button id="modeBtn" class="icon-tile mod-fast rail-item" type="button">⚡</button>
+          <button id="formatBtn" class="icon-tile fmt-auto rail-item" type="button">🎯</button>
+          <button id="displayBtn" class="icon-tile rail-item" type="button">🎨</button>
+          <button id="clearBtn" class="icon-tile danger rail-item" type="button">🗑</button>
         </div>
 
         <div id="formatDrawer" class="drawer hidden">
@@ -246,21 +244,18 @@
 
       <details id="optionsPanel">
         <summary>⚙ Fuentes y Ajustes</summary>
-
         <div class="panel">
-          <h3>🎨 Guía rápida de símbolos</h3>
+          <h3>🔄 Sincronización Celular ↔ Reloj</h3>
           <div class="small-note">
-            <strong>📷 / 🖼</strong>: envía foto de una pregunta, caso o pizarra<br>
-            <strong>📚 Verde</strong>: solo tus fuentes · <strong>Gris</strong>: libre<br>
-            <strong>⚡ Ámbar</strong>: Rápido · <strong>🧠 Violeta</strong>: Pro<br>
-            <strong>🎯 Azul</strong>: Auto · <strong>Cian</strong>: formato fijo<br>
-            Atajos al escribir: <strong>alt</strong> · <strong>vf</strong> · <strong>def</strong> · <strong>comp</strong> · <strong>caso</strong> · <strong>des</strong>
+            Las preguntas, respuestas y fotos del celular aparecen solas en el reloj.<br>
+            • Toca <strong>🖼</strong> en el reloj para ver y usar las fotos del celular.<br>
+            • Toca <strong>🔄</strong> arriba para sincronizar al instante.
           </div>
         </div>
 
         <div class="panel">
           <h3>📚 Subir archivo o foto de apunte</h3>
-          <div class="small-note">Acepta .md, .txt, .pdf, .docx, .pptx, .xlsx, .odt, .csv, .json, .html y <strong>fotos de apuntes/pizarras (.jpg, .png, .webp)</strong>. Word/PPT/Excel y fotos se convierten solos a Markdown limpio al subir.</div>
+          <div class="small-note">Acepta .md, .txt, .pdf, .docx, .pptx, .xlsx, .odt, .csv, .json, .html y fotos (.jpg, .png, .webp).</div>
           <input id="fileInput" type="file" multiple accept=".md,.txt,.pdf,.doc,.docx,.ppt,.pptx,.xlsx,.odt,.odp,.rtf,.csv,.json,.xml,.html,image/*" style="width:100%;color:var(--muted);font-size:16px;margin:8px 0;">
           <input id="camSourceInput" type="file" accept="image/*" capture="environment" class="hidden">
           <div class="row" style="margin-top:8px;">
@@ -299,105 +294,112 @@
     const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
     const UPLOAD_BASE = "https://generativelanguage.googleapis.com/upload/v1beta";
     const STORE_DISPLAY = "WatchGeminiSources";
+    const SYNC_PREFIX = "WSYNC1_";
 
-    const KEY_STORAGE    = "gemini_watch_api_key";
-    const SIZE_STORAGE   = "gemini_watch_font_size";
-    const MODE_STORAGE   = "gemini_watch_mode";
-    const RAG_STORAGE    = "gemini_watch_use_sources";
+    const KEY_STORAGE = "gemini_watch_api_key";
+    const SIZE_STORAGE = "gemini_watch_font_size";
+    const MODE_STORAGE = "gemini_watch_mode";
+    const RAG_STORAGE = "gemini_watch_use_sources";
     const FORMAT_STORAGE = "gemini_watch_format";
-    const THEME_STORAGE  = "gemini_watch_theme";
+    const THEME_STORAGE = "gemini_watch_theme";
     const BRIGHT_STORAGE = "gemini_watch_bright";
-    const WAKE_STORAGE   = "gemini_watch_wakelock";
-    const VIB_STORAGE    = "gemini_watch_vibrate";
+    const WAKE_STORAGE = "gemini_watch_wakelock";
+    const VIB_STORAGE = "gemini_watch_vibrate";
+    const LOCAL_SYNC_CACHE = "gemini_watch_sync_cache_v1";
 
     const FORMATS = [
-      { id: "auto",       label: "🎯 Auto",  icon: "🎯" },
-      { id: "alt",        label: "🅰 1-2-3", icon: "🅰" },
-      { id: "vf",         label: "✅ V/F",   icon: "✅" },
-      { id: "def",        label: "📖 Def",   icon: "📖" },
-      { id: "comp",       label: "🆚 Comp",  icon: "🆚" },
-      { id: "desarrollo", label: "📝 Des",   icon: "📝" },
-      { id: "caso",       label: "⚖ Caso",   icon: "⚖" }
+      { id: "auto", label: "🎯 Auto", icon: "🎯" },
+      { id: "alt", label: "🅰 1-2-3", icon: "🅰" },
+      { id: "vf", label: "✅ V/F", icon: "✅" },
+      { id: "def", label: "📖 Def", icon: "📖" },
+      { id: "comp", label: "🆚 Comp", icon: "🆚" },
+      { id: "desarrollo", label: "📝 Des", icon: "📝" },
+      { id: "caso", label: "⚖ Caso", icon: "⚖" }
     ];
-
     const THEMES = [
-      { id: "oled",     label: "⬛ OLED" },
+      { id: "oled", label: "⬛ OLED" },
       { id: "graphite", label: "🪨 Gris" },
-      { id: "amber",    label: "🌙 Ámbar" },
-      { id: "light",    label: "☀ Día" }
+      { id: "amber", label: "🌙 Ámbar" },
+      { id: "light", label: "☀ Día" }
     ];
-
     const BRIGHT_STEPS = [
       { pct: 100, label: "☀ 100" },
-      { pct: 70,  label: "70%" },
-      { pct: 45,  label: "45%" },
-      { pct: 25,  label: "☾ 25" }
+      { pct: 70, label: "70%" },
+      { pct: 45, label: "45%" },
+      { pct: 25, label: "☾ 25" }
     ];
-
     const TYPE_BADGES = {
       combo: "🔢 1-2-3", alt: "🅰 Alt", vf: "✅ V/F", def: "📖 Def",
       comp: "🆚 Comp", desarrollo: "📝 Des", caso: "⚖ Caso", general: "💬 Directa"
     };
 
-    let chatHistory = [], cards = [], currentCardIdx = -1, indexOpen = false;
-    let isLoading = false, isUploading = false, wakeLockSentinel = null;
-    let pendingImage = null; // { base64, mimeType, dataUrl, name }
+    let chatHistory = [], cards = [], sharedPhotos = [], currentCardIdx = -1, indexOpen = false;
+    let isLoading = false, isUploading = false, isSyncing = false, wakeLockSentinel = null;
+    let pendingImage = null, selectedCloudPhotoId = null, lastCloudSyncStamp = 0;
 
-    let fontSize   = parseInt(localStorage.getItem(SIZE_STORAGE) || "24", 10);
-    let mode       = localStorage.getItem(MODE_STORAGE) || "fast";
+    let fontSize = parseInt(localStorage.getItem(SIZE_STORAGE) || "24", 10);
+    let mode = localStorage.getItem(MODE_STORAGE) || "fast";
     let useSources = localStorage.getItem(RAG_STORAGE) === "1";
     let formatMode = localStorage.getItem(FORMAT_STORAGE) || "auto";
-    let themeMode  = localStorage.getItem(THEME_STORAGE) || "oled";
-    let brightPct  = parseInt(localStorage.getItem(BRIGHT_STORAGE) || "100", 10);
-    let wakeOn     = localStorage.getItem(WAKE_STORAGE) === "1";
-    let vibrateOn  = localStorage.getItem(VIB_STORAGE) !== "0";
+    let themeMode = localStorage.getItem(THEME_STORAGE) || "oled";
+    let brightPct = parseInt(localStorage.getItem(BRIGHT_STORAGE) || "100", 10);
+    let wakeOn = localStorage.getItem(WAKE_STORAGE) === "1";
+    let vibrateOn = localStorage.getItem(VIB_STORAGE) !== "0";
     let activeStoreName = null, activeDocs = [];
 
-    const setupView      = document.getElementById("setupView");
-    const chatView       = document.getElementById("chatView");
-    const topStatusBtn   = document.getElementById("topStatusBtn");
-    const statusDot      = document.getElementById("statusDot");
-    const topStatusText  = document.getElementById("topStatusText");
-    const deckSection    = document.getElementById("deckSection");
-    const emptyHint      = document.getElementById("emptyHint");
-    const pagerBar       = document.getElementById("pagerBar");
-    const prevCardBtn    = document.getElementById("prevCardBtn");
-    const nextCardBtn    = document.getElementById("nextCardBtn");
-    const counterBtn     = document.getElementById("counterBtn");
-    const indexDrawer    = document.getElementById("indexDrawer");
-    const activeCardEl   = document.getElementById("activeCard");
-    const composerSec    = document.getElementById("composerSection");
-    const promptInput    = document.getElementById("promptInput");
-    const imgPreviewBox  = document.getElementById("imgPreviewBox");
-    const imgThumb       = document.getElementById("imgThumb");
-    const imgLabel       = document.getElementById("imgLabel");
-    const clearImgBtn    = document.getElementById("clearImgBtn");
+    const setupView = document.getElementById("setupView");
+    const chatView = document.getElementById("chatView");
+    const topStatusBtn = document.getElementById("topStatusBtn");
+    const syncNowBtn = document.getElementById("syncNowBtn");
+    const statusDot = document.getElementById("statusDot");
+    const topStatusText = document.getElementById("topStatusText");
+    const deckSection = document.getElementById("deckSection");
+    const emptyHint = document.getElementById("emptyHint");
+    const pagerBar = document.getElementById("pagerBar");
+    const prevCardBtn = document.getElementById("prevCardBtn");
+    const nextCardBtn = document.getElementById("nextCardBtn");
+    const counterBtn = document.getElementById("counterBtn");
+    const indexDrawer = document.getElementById("indexDrawer");
+    const activeCardEl = document.getElementById("activeCard");
+    const composerSec = document.getElementById("composerSection");
+    const promptInput = document.getElementById("promptInput");
+    const imgPreviewBox = document.getElementById("imgPreviewBox");
+    const imgThumb = document.getElementById("imgThumb");
+    const imgLabel = document.getElementById("imgLabel");
+    const sendToWatchOnlyBtn = document.getElementById("sendToWatchOnlyBtn");
+    const clearImgBtn = document.getElementById("clearImgBtn");
     const camPromptInput = document.getElementById("camPromptInput");
     const galPromptInput = document.getElementById("galPromptInput");
-    const camPromptBtn   = document.getElementById("camPromptBtn");
-    const galPromptBtn   = document.getElementById("galPromptBtn");
-    const sendBtn        = document.getElementById("sendBtn");
-    const sourcesBtn     = document.getElementById("sourcesBtn");
-    const srcNum         = document.getElementById("srcNum");
-    const modeBtn        = document.getElementById("modeBtn");
-    const formatBtn      = document.getElementById("formatBtn");
-    const displayBtn     = document.getElementById("displayBtn");
-    const clearBtn       = document.getElementById("clearBtn");
-    const formatDrawer   = document.getElementById("formatDrawer");
-    const formatRail     = document.getElementById("formatRail");
-    const displayDrawer  = document.getElementById("displayDrawer");
-    const themeRail      = document.getElementById("themeRail");
-    const brightRow      = document.getElementById("brightRow");
-    const fontReadout    = document.getElementById("fontReadout");
-    const wakeBtn        = document.getElementById("wakeBtn");
-    const vibBtn         = document.getElementById("vibBtn");
-    const sourceStatus   = document.getElementById("sourceStatus");
-    const docList        = document.getElementById("docList");
+    const camPromptBtn = document.getElementById("camPromptBtn");
+    const galPromptBtn = document.getElementById("galPromptBtn");
+    const cloudPhotoBadge = document.getElementById("cloudPhotoBadge");
+    const photoDrawer = document.getElementById("photoDrawer");
+    const pickLocalPhotoBtn = document.getElementById("pickLocalPhotoBtn");
+    const takeCloudPhotoBtn = document.getElementById("takeCloudPhotoBtn");
+    const photoViewer = document.getElementById("photoViewer");
+    const cloudPhotoGrid = document.getElementById("cloudPhotoGrid");
+    const sendBtn = document.getElementById("sendBtn");
+    const sourcesBtn = document.getElementById("sourcesBtn");
+    const srcNum = document.getElementById("srcNum");
+    const modeBtn = document.getElementById("modeBtn");
+    const formatBtn = document.getElementById("formatBtn");
+    const displayBtn = document.getElementById("displayBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const formatDrawer = document.getElementById("formatDrawer");
+    const formatRail = document.getElementById("formatRail");
+    const displayDrawer = document.getElementById("displayDrawer");
+    const themeRail = document.getElementById("themeRail");
+    const brightRow = document.getElementById("brightRow");
+    const fontReadout = document.getElementById("fontReadout");
+    const wakeBtn = document.getElementById("wakeBtn");
+    const vibBtn = document.getElementById("vibBtn");
+    const sourceStatus = document.getElementById("sourceStatus");
+    const docList = document.getElementById("docList");
     const camSourceInput = document.getElementById("camSourceInput");
-    const camSourceBtn   = document.getElementById("camSourceBtn");
-    const uploadFileBtn  = document.getElementById("uploadFileBtn");
-    const uploadTextBtn  = document.getElementById("uploadTextBtn");
-    const fabBtn         = document.getElementById("fabBtn");
+    const camSourceBtn = document.getElementById("camSourceBtn");
+    const uploadFileBtn = document.getElementById("uploadFileBtn");
+    const uploadTextBtn = document.getElementById("uploadTextBtn");
+    const fabBtn = document.getElementById("fabBtn");
 
     if (location.hash.startsWith("#key=")) {
       const k = decodeURIComponent(location.hash.slice(5)).trim();
@@ -413,8 +415,7 @@
       try { if (typeof navigator.vibrate === "function") navigator.vibrate(ms); } catch {}
     }
 
-    // --- PROCESAMIENTO Y COMPRESIÓN DE IMAGEN ---
-    async function compressImageFile(file, maxDim = 1600, quality = 0.84) {
+    async function compressImageFile(file, maxDim = 1100, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
@@ -422,22 +423,26 @@
           const img = new Image();
           img.onerror = () => reject(new Error("Formato de imagen no soportado."));
           img.onload = () => {
-            let w = img.naturalWidth || img.width;
-            let h = img.naturalHeight || img.height;
+            let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
             if (w > maxDim || h > maxDim) {
               if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
               else { w = Math.round(w * (maxDim / h)); h = maxDim; }
             }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#fff";
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            const base64 = dataUrl.split(",")[1];
-            resolve({ base64, mimeType: "image/jpeg", dataUrl, name: file.name || ("foto_" + Date.now() + ".jpg") });
+            const dataUrl = c.toDataURL("image/jpeg", quality);
+            resolve({
+              id: "img_" + Date.now() + "_" + Math.random().toString(16).slice(2, 6),
+              base64: dataUrl.split(",")[1],
+              mimeType: "image/jpeg",
+              dataUrl,
+              name: file.name || ("foto_" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ".jpg"),
+              createdAt: Date.now()
+            });
           };
           img.src = reader.result;
         };
@@ -445,10 +450,278 @@
       });
     }
 
+    async function makeCloudThumb(dataUrl, maxDim = 420, quality = 0.6) {
+      if (!dataUrl) return null;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onerror = () => resolve(null);
+        img.onload = () => {
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const outUrl = c.toDataURL("image/jpeg", quality);
+          resolve({ dataUrl: outUrl, base64: outUrl.split(",")[1], mimeType: "image/jpeg" });
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function saveLocalSyncCache() {
+      try {
+        localStorage.setItem(LOCAL_SYNC_CACHE, JSON.stringify({
+          updatedAt: lastCloudSyncStamp || Date.now(),
+          cards: cards.slice(-8),
+          sharedPhotos: sharedPhotos.slice(-8)
+        }));
+      } catch {}
+    }
+
+    function loadLocalSyncCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SYNC_CACHE);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.cards) && data.cards.length) {
+          cards = data.cards;
+          currentCardIdx = cards.length - 1;
+        }
+        if (Array.isArray(data.sharedPhotos)) sharedPhotos = data.sharedPhotos;
+        lastCloudSyncStamp = data.updatedAt || 0;
+      } catch {}
+    }
+
+    async function pushCloudState() {
+      const apiKey = getKey();
+      if (!apiKey) return;
+      try {
+        syncNowBtn.classList.add("spinning");
+        const compactCards = [];
+        for (const c of cards.slice(-6)) {
+          if (c.views?.original?.loading) continue;
+          const thumb = c.image?.dataUrl ? await makeCloudThumb(c.image.dataUrl, 380, 0.58) : null;
+          compactCards.push({
+            id: c.id, question: c.question, rawPrompt: c.rawPrompt || c.question,
+            qType: c.qType, modelMode: c.modelMode, activeTab: c.activeTab || "original",
+            image: thumb ? { dataUrl: thumb.dataUrl, base64: thumb.base64, mimeType: "image/jpeg", name: c.image.name || "foto.jpg" } : null,
+            views: {
+              original: c.views.original ? { text: c.views.original.text, cited: c.views.original.cited || [], loading: false, error: c.views.original.error } : null,
+              short: c.views.short && !c.views.short.loading ? { text: c.views.short.text, cited: c.views.short.cited || [], loading: false, error: null } : null,
+              audit: c.views.audit && !c.views.audit.loading ? { text: c.views.audit.text, cited: c.views.audit.cited || [], loading: false, error: null } : null
+            }
+          });
+        }
+        const compactPhotos = [];
+        for (const ph of sharedPhotos.slice(-6)) {
+          const t = await makeCloudThumb(ph.dataUrl, 450, 0.6);
+          if (t) compactPhotos.push({ id: ph.id, name: ph.name, createdAt: ph.createdAt, dataUrl: t.dataUrl, base64: t.base64, mimeType: "image/jpeg" });
+        }
+
+        const stamp = Date.now();
+        lastCloudSyncStamp = stamp;
+        saveLocalSyncCache();
+
+        const jsonBytes = new TextEncoder().encode(JSON.stringify({ ts: stamp, cards: compactCards, photos: compactPhotos }));
+        const cs = new CompressionStream("deflate-raw");
+        const writer = cs.writable.getWriter();
+        writer.write(jsonBytes);
+        writer.close();
+        const compBuf = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+        let binStr = "";
+        for (let i = 0; i < compBuf.length; i++) binStr += String.fromCharCode(compBuf[i]);
+        const b64Payload = btoa(binStr);
+
+        const CHUNK_LEN = 450;
+        const totalChunks = Math.ceil(b64Payload.length / CHUNK_LEN);
+        const sessionTag = stamp.toString(36);
+
+        const listRes = await apiJson(`${API_BASE}/files?pageSize=100&key=${encodeURIComponent(apiKey)}`);
+        const oldSyncFiles = (listRes.files || []).filter(f => (f.displayName || "").startsWith(SYNC_PREFIX));
+
+        const uploadChunk = async (idx) => {
+          const part = b64Payload.slice(idx * CHUNK_LEN, (idx + 1) * CHUNK_LEN);
+          const disp = `${SYNC_PREFIX}${sessionTag}_${idx}_${totalChunks}_${part}`;
+          const boundary = "wsync" + idx + "_" + stamp;
+          const meta = JSON.stringify({ file: { displayName: disp } });
+          const body = new Blob([
+            `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n`,
+            `--${boundary}\r\nContent-Type: text/plain\r\n\r\ns\r\n--${boundary}--`
+          ]);
+          await apiJson(`${UPLOAD_BASE}/files?uploadType=multipart&key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
+            body
+          });
+        };
+
+        const indices = Array.from({ length: totalChunks }, (_, i) => i);
+        for (let i = 0; i < indices.length; i += 4) {
+          await Promise.all(indices.slice(i, i + 4).map(uploadChunk));
+        }
+
+        oldSyncFiles.forEach(f => {
+          fetch(`${API_BASE}/${f.name}?key=${encodeURIComponent(apiKey)}`, { method: "DELETE" }).catch(() => {});
+        });
+      } catch (err) {
+        console.warn("Sync push:", err);
+      } finally {
+        syncNowBtn.classList.remove("spinning");
+      }
+    }
+
+    async function pullCloudState(manual = false) {
+      const apiKey = getKey();
+      if (!apiKey || isSyncing || isLoading) return;
+      isSyncing = true;
+      if (manual) syncNowBtn.classList.add("spinning");
+      try {
+        const listRes = await apiJson(`${API_BASE}/files?pageSize=100&key=${encodeURIComponent(apiKey)}`);
+        const syncFiles = (listRes.files || []).filter(f => (f.displayName || "").startsWith(SYNC_PREFIX));
+        if (!syncFiles.length) return;
+
+        const groups = {};
+        for (const f of syncFiles) {
+          const m = f.displayName.slice(SYNC_PREFIX.length).match(/^([a-z0-9]+)_(\d+)_(\d+)_([\s\S]*)$/);
+          if (!m) continue;
+          const tag = m[1], idx = parseInt(m[2], 10), total = parseInt(m[3], 10);
+          if (!groups[tag]) groups[tag] = { ts: parseInt(tag, 36), total, parts: {} };
+          groups[tag].parts[idx] = m[4];
+        }
+
+        const completeTags = Object.keys(groups)
+          .filter(tag => Object.keys(groups[tag].parts).length === groups[tag].total)
+          .sort((a, b) => groups[b].ts - groups[a].ts);
+        if (!completeTags.length) return;
+
+        const best = groups[completeTags[0]];
+        if (!manual && best.ts <= lastCloudSyncStamp) return;
+
+        let b64 = "";
+        for (let i = 0; i < best.total; i++) b64 += best.parts[i];
+        const bin = atob(b64);
+        const compBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) compBytes[i] = bin.charCodeAt(i);
+
+        const stateObj = JSON.parse(new TextDecoder("utf-8").decode(await inflateRaw(compBytes)));
+        let changed = false;
+
+        if (Array.isArray(stateObj.photos)) {
+          const existingIds = new Set(sharedPhotos.map(p => p.id));
+          for (const ph of stateObj.photos) {
+            if (!existingIds.has(ph.id)) { sharedPhotos.push(ph); changed = true; }
+          }
+          sharedPhotos.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          if (sharedPhotos.length > 8) sharedPhotos = sharedPhotos.slice(-8);
+        }
+
+        if (Array.isArray(stateObj.cards)) {
+          const byId = new Map(cards.map(c => [c.id, c]));
+          for (const rc of stateObj.cards) {
+            if (!byId.has(rc.id)) {
+              cards.push(rc); byId.set(rc.id, rc); changed = true;
+            } else {
+              const lc = byId.get(rc.id);
+              if (!lc.views.audit && rc.views?.audit) { lc.views.audit = rc.views.audit; changed = true; }
+              if (!lc.views.short && rc.views?.short) { lc.views.short = rc.views.short; changed = true; }
+            }
+          }
+          cards.sort((a, b) => a.id - b.id);
+        }
+
+        lastCloudSyncStamp = Math.max(lastCloudSyncStamp, best.ts);
+        if (changed) {
+          currentCardIdx = cards.length - 1;
+          saveLocalSyncCache();
+          renderDeck("left");
+          renderCloudPhotoGallery();
+          updateFab();
+          if (manual) buzz(25);
+        } else {
+          renderCloudPhotoGallery();
+        }
+      } catch (err) {
+        console.warn("Sync pull:", err);
+      } finally {
+        isSyncing = false;
+        if (manual) syncNowBtn.classList.remove("spinning");
+      }
+    }
+
+    function renderCloudPhotoGallery() {
+      const count = sharedPhotos.length;
+      cloudPhotoBadge.textContent = String(count);
+      cloudPhotoBadge.classList.toggle("hidden", count === 0);
+      cloudPhotoGrid.innerHTML = "";
+      if (count === 0) {
+        photoViewer.classList.add("hidden");
+        cloudPhotoGrid.innerHTML = `<div class="small-note" style="grid-column:1/-1;text-align:center;">Sin fotos sincronizadas. Toma o sube una foto en el celular y aparecerá aquí en el reloj.</div>`;
+        return;
+      }
+      [...sharedPhotos].reverse().forEach((ph) => {
+        const item = document.createElement("div");
+        item.className = "photo-card" + (ph.id === selectedCloudPhotoId ? " selected" : "");
+        const im = document.createElement("img");
+        im.src = ph.dataUrl; im.alt = ph.name || "Foto";
+        const tm = document.createElement("div");
+        tm.className = "photo-card-time";
+        tm.textContent = new Date(ph.createdAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        item.appendChild(im); item.appendChild(tm);
+        item.onclick = () => {
+          selectedCloudPhotoId = ph.id;
+          showPhotoInViewer(ph);
+          renderCloudPhotoGallery();
+        };
+        cloudPhotoGrid.appendChild(item);
+      });
+    }
+
+    function showPhotoInViewer(ph) {
+      if (!ph) { photoViewer.classList.add("hidden"); return; }
+      photoViewer.classList.remove("hidden");
+      photoViewer.innerHTML = "";
+      const im = document.createElement("img");
+      im.src = ph.dataUrl; im.alt = ph.name || "Foto";
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const useBtn = document.createElement("button");
+      useBtn.type = "button"; useBtn.className = "pill on";
+      useBtn.style.flex = "1"; useBtn.style.fontSize = "15px";
+      useBtn.textContent = "✅ Usar en pregunta";
+      useBtn.onclick = () => {
+        pendingImage = ph;
+        updatePendingImageUI();
+        photoDrawer.classList.add("hidden");
+        galPromptBtn.classList.add("has-img");
+        buzz(22);
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "del-btn";
+      delBtn.textContent = "🗑";
+      delBtn.onclick = async () => {
+        sharedPhotos = sharedPhotos.filter(x => x.id !== ph.id);
+        selectedCloudPhotoId = null;
+        photoViewer.classList.add("hidden");
+        renderCloudPhotoGallery();
+        await pushCloudState();
+      };
+
+      row.appendChild(useBtn); row.appendChild(delBtn);
+      photoViewer.appendChild(im); photoViewer.appendChild(row);
+    }
+
     function updatePendingImageUI() {
       if (pendingImage) {
         imgThumb.src = pendingImage.dataUrl;
-        imgLabel.textContent = "📷 " + pendingImage.name;
+        imgLabel.textContent = "📷 " + (pendingImage.name || "Foto lista");
         imgPreviewBox.classList.remove("hidden");
       } else {
         imgThumb.removeAttribute("src");
@@ -461,18 +734,22 @@
     async function handlePromptImageSelect(file, sourceType) {
       if (!file) return;
       try {
-        sendBtn.disabled = true;
-        sendBtn.textContent = "⏳ Foto...";
-        pendingImage = await compressImageFile(file);
+        sendBtn.disabled = true; sendBtn.textContent = "⏳ Foto...";
+        const imgObj = await compressImageFile(file);
+        pendingImage = imgObj;
+        sharedPhotos.push(imgObj);
+        if (sharedPhotos.length > 8) sharedPhotos = sharedPhotos.slice(-8);
+        renderCloudPhotoGallery();
         camPromptBtn.classList.toggle("has-img", sourceType === "cam");
         galPromptBtn.classList.toggle("has-img", sourceType === "gal");
         updatePendingImageUI();
+        photoDrawer.classList.add("hidden");
         buzz(20);
+        pushCloudState();
       } catch (err) {
         alert("Error con la foto: " + err.message);
       } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = "➤ Enviar";
+        sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
       }
     }
 
@@ -482,50 +759,43 @@
       fontReadout.textContent = String(fontSize);
       localStorage.setItem(SIZE_STORAGE, String(fontSize));
     }
-
     function applyTheme() {
       if (!THEMES.some(t => t.id === themeMode)) themeMode = "oled";
       document.documentElement.setAttribute("data-theme", themeMode);
       localStorage.setItem(THEME_STORAGE, themeMode);
       renderThemeRail();
     }
-
     function applyBrightness() {
       if (!BRIGHT_STEPS.some(b => b.pct === brightPct)) brightPct = 100;
       document.documentElement.style.setProperty("--bright", String(brightPct / 100));
       localStorage.setItem(BRIGHT_STORAGE, String(brightPct));
       renderBrightRow();
     }
-
     async function syncWakeLock() {
       wakeBtn.classList.toggle("on", wakeOn);
       localStorage.setItem(WAKE_STORAGE, wakeOn ? "1" : "0");
-      if (!("wakeLock" in navigator)) {
-        wakeBtn.textContent = wakeOn ? "🔆 N/D" : "🔆 Fija";
-        return;
-      }
+      if (!("wakeLock" in navigator)) { wakeBtn.textContent = wakeOn ? "🔆 N/D" : "🔆 Fija"; return; }
       wakeBtn.textContent = wakeOn ? "🔆 Fija ON" : "🔆 Fija";
       try {
         if (wakeOn && !wakeLockSentinel && document.visibilityState === "visible") {
           wakeLockSentinel = await navigator.wakeLock.request("screen");
           wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
         } else if (!wakeOn && wakeLockSentinel) {
-          await wakeLockSentinel.release();
-          wakeLockSentinel = null;
+          await wakeLockSentinel.release(); wakeLockSentinel = null;
         }
       } catch {}
     }
-
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && wakeOn) syncWakeLock();
+      if (document.visibilityState === "visible") {
+        if (wakeOn) syncWakeLock();
+        pullCloudState(false);
+      }
     });
-
     function applyVibrate() {
       vibBtn.textContent = vibrateOn ? "📳 ON" : "📳 OFF";
       vibBtn.classList.toggle("on", vibrateOn);
       localStorage.setItem(VIB_STORAGE, vibrateOn ? "1" : "0");
     }
-
     function applyMode() {
       const isFast = mode === "fast";
       modeBtn.textContent = isFast ? "⚡" : "🧠";
@@ -534,7 +804,6 @@
       localStorage.setItem(MODE_STORAGE, mode);
       updateTopStatus();
     }
-
     function applyFormat() {
       const f = FORMATS.find(x => x.id === formatMode) || FORMATS[0];
       formatMode = f.id;
@@ -545,11 +814,9 @@
       renderFormatRail();
       updateTopStatus();
     }
-
     function getActiveDocCount() {
       return activeDocs.filter(d => !d.state || d.state === "STATE_ACTIVE").length;
     }
-
     function updateSourcesBtn() {
       const count = getActiveDocCount();
       const active = useSources && count > 0;
@@ -559,7 +826,6 @@
       localStorage.setItem(RAG_STORAGE, useSources ? "1" : "0");
       updateTopStatus();
     }
-
     function updateTopStatus() {
       const count = getActiveDocCount();
       const active = useSources && count > 0;
@@ -570,7 +836,6 @@
       else if (count === 0) statusDot.classList.add("warn");
       topStatusText.textContent = `📚 ${count} · ${modIcon} · ${fmt.icon}`;
     }
-
     function renderFormatRail() {
       formatRail.innerHTML = "";
       FORMATS.forEach(f => {
@@ -582,7 +847,6 @@
         formatRail.appendChild(b);
       });
     }
-
     function renderThemeRail() {
       themeRail.innerHTML = "";
       THEMES.forEach(t => {
@@ -594,16 +858,13 @@
         themeRail.appendChild(b);
       });
     }
-
     function renderBrightRow() {
       brightRow.innerHTML = "";
       BRIGHT_STEPS.forEach(step => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pill" + (step.pct === brightPct ? " accent" : "");
-        b.style.minHeight = "44px";
-        b.style.padding = "8px 13px";
-        b.style.fontSize = "16.5px";
+        b.style.minHeight = "44px"; b.style.padding = "8px 13px"; b.style.fontSize = "16.5px";
         b.textContent = step.label;
         b.onclick = () => { brightPct = step.pct; applyBrightness(); };
         brightRow.appendChild(b);
@@ -611,8 +872,7 @@
     }
 
     function analyzePrompt(rawText) {
-      let cleanText = rawText.trim();
-      let forced = formatMode;
+      let cleanText = rawText.trim(), forced = formatMode;
       const prefixMatch = cleanText.match(/^(vf|v\/f|alt|combo|def|definici[oó]n|comp|comparar|dif|sim|vs|caso|des|desarrollo)\s*[:\-]?\s+([\s\S]+)$/i);
       if (prefixMatch) {
         const p = prefixMatch[1].toLowerCase();
@@ -652,72 +912,32 @@
       if (useRag) {
         base.push(
           "REGLA ESTRICTA DE FUENTES: Usa ÚNICAMENTE la información de las fuentes adjuntas en File Search.",
-          "Si el dato necesario no aparece en las fuentes, inicia la primera línea con 'NO APARECE EN TUS FUENTES' y explica brevemente qué falta, sin inventar ni completar con conocimiento externo."
+          "Si el dato necesario no aparece en las fuentes, inicia la primera línea con 'NO APARECE EN TUS FUENTES' y explica brevemente qué falta, sin inventar."
         );
       }
-      base.push("DETECTOR DE TRAMPAS: Antes de decidir, verifica siempre si la pregunta pide la CORRECTA o la INCORRECTA/EXCEPTO/NO corresponde, y cuida palabras absolutas como siempre, nunca, solo, exclusivamente o 'ninguna de las anteriores'.");
+      base.push("DETECTOR DE TRAMPAS: Verifica siempre si pide la CORRECTA o la INCORRECTA/EXCEPTO/NO corresponde, y palabras como siempre, nunca, solo o 'ninguna de las anteriores'.");
 
       if (hasImage && qType === "general") {
         base.push(
-          "LECTURA DE IMAGEN / FOTO ADJUNTA:",
-          "Si la imagen contiene una pregunta de alternativas (A, B, C, D) o enunciados combinados (1, 2, 3, 4 / I, II, III), inicia OBLIGATORIAMENTE con 'RESPUESTA: [Letra] ([opción])' y debajo evalúa cada enunciado ('1) V - ...', '2) F - ...') o explica el descarte.",
-          "Si la imagen contiene Verdadero o Falso, inicia con 'VERDADERO', 'FALSO' o 'RESPUESTA: 1-V, 2-F...' y justifica las falsas.",
-          "Si la imagen contiene un caso o problema, inicia con 'SOLUCIÓN: [decisión directa]' y debajo Conflicto:, Fundamento: y Aplicación:."
+          "LECTURA DE FOTO: Si la imagen tiene alternativas (A,B,C,D) o combinadas (1,2,3,4), inicia con 'RESPUESTA: [Letra] ([opción])' y debajo evalúa '1) V - ...' o el descarte. Si es V/F, inicia con 'VERDADERO', 'FALSO' o 'RESPUESTA: 1-V, 2-F...' justificando falsas. Si es caso, inicia con 'SOLUCIÓN: ...'."
         );
       }
-
       if (qType === "combo") {
-        base.push(
-          "FORMATO ENUNCIADOS COMBINADOS (1,2,3,4... + A,B,C,D):",
-          "1) Evalúa internamente CADA enunciado numerado (1, 2, 3, 4 o I, II, III, IV) como Verdadero o Falso según las fuentes.",
-          "2) Arma el conjunto exacto que cumple lo pedido y crúzalo con las alternativas dadas (verifica especialmente 'Ninguna de las anteriores' o 'Todas').",
-          "3) Primera línea OBLIGATORIA: RESPUESTA: [Letra] ([combinación exacta])",
-          "4) Debajo, una línea corta por cada enunciado usando exactamente el formato: '1) V - motivo breve' o '2) F - por qué es falso'."
-        );
+        base.push("FORMATO COMBINADAS: 1) Evalúa cada enunciado (1,2,3,4 o I,II,III) como V o F. 2) Primera línea OBLIGATORIA: RESPUESTA: [Letra] ([combinación]). 3) Debajo: '1) V - motivo' o '2) F - motivo'.");
       } else if (qType === "alt") {
-        base.push(
-          "FORMATO ALTERNATIVAS (A, B, C, D):",
-          "1) Primera línea OBLIGATORIA: RESPUESTA: [Letra] - [texto corto de la opción]",
-          "2) Debajo, explica en 1-2 frases por qué esa es la correcta.",
-          "3) En 1 línea por opción, indica brevemente por qué se descartan las demás (solo si se entregaron opciones)."
-        );
+        base.push("FORMATO ALTERNATIVAS: Primera línea OBLIGATORIA: RESPUESTA: [Letra] - [opción]. Debajo explica en 1-2 frases por qué es correcta y descarta brevemente las demás.");
       } else if (qType === "vf") {
-        base.push(
-          "FORMATO VERDADERO O FALSO:",
-          "Si es una sola afirmación: Primera línea OBLIGATORIA: VERDADERO o FALSO. Si es FALSO, justifica de forma exacta y corta cuál es el dato correcto (si es VERDADERO, 1 frase breve de respaldo).",
-          "Si vienen varias afirmaciones numeradas: Primera línea OBLIGATORIA: RESPUESTA: [ej. 1-V, 2-F, 3-F]. Debajo usa '1) V - ...' y '2) F - ...' justificando obligatoriamente las FALSAS."
-        );
+        base.push("FORMATO V/F: Si es una: primera línea VERDADERO o FALSO (justificando falsas). Si son varias: primera línea RESPUESTA: [1-V, 2-F...] y debajo '1) V - ...', '2) F - ...'.");
       } else if (qType === "def") {
-        base.push(
-          "FORMATO DEFINICIÓN:",
-          "1) Primera línea OBLIGATORIA: DEFINICIÓN: [concepto exacto y preciso en 1 frase clara]",
-          "2) Elementos clave: 2 a 3 puntos cortos con los requisitos, características o rasgos esenciales.",
-          "3) Dato/Ejemplo: 1 línea breve para fijarlo o diferenciarlo."
-        );
+        base.push("FORMATO DEFINICIÓN: 1) Primera línea OBLIGATORIA: DEFINICIÓN: [concepto en 1 frase]. 2) Elementos clave: 2-3 puntos. 3) Dato/Ejemplo: 1 línea.");
       } else if (qType === "comp") {
-        base.push(
-          "FORMATO COMPARATIVA / SIMILITUDES / DIFERENCIAS:",
-          "1) Primera línea OBLIGATORIA: CLAVE: [resumen de la diferencia o relación central en 1 frase]",
-          "2) Similitudes: 2 puntos breves en qué coinciden (si pidió EXCLUSIVAMENTE diferencias, omite esta sección).",
-          "3) Diferencias: 3 a 4 puntos cortos ordenados por criterio, usando '- Criterio: A ... / B ...'. Sin tablas."
-        );
+        base.push("FORMATO COMPARATIVA: 1) Primera línea OBLIGATORIA: CLAVE: [diferencia central en 1 frase]. 2) Similitudes: 2 puntos. 3) Diferencias: '- Criterio: A ... / B ...'. Sin tablas.");
       } else if (qType === "caso") {
-        base.push(
-          "FORMATO RESOLUCIÓN DE CASO / CONFLICTO:",
-          "1) Primera línea OBLIGATORIA: SOLUCIÓN: [decisión o conclusión directa en 1 frase]",
-          "2) Conflicto: qué problema central existe (1 línea).",
-          "3) Fundamento: regla, norma o concepto aplicable (1-2 líneas).",
-          "4) Aplicación: cómo se resuelve el caso paso a paso en puntos cortos."
-        );
+        base.push("FORMATO CASO: 1) Primera línea OBLIGATORIA: SOLUCIÓN: [conclusión en 1 frase]. 2) Conflicto: 1 línea. 3) Fundamento: 1-2 líneas. 4) Aplicación: puntos cortos.");
       } else if (qType === "desarrollo") {
-        base.push(
-          "FORMATO PREGUNTA DE DESARROLLO:",
-          "1) Primera línea OBLIGATORIA: IDEA CLAVE: [tesis o definición central en 1 frase]",
-          "2) Debajo, 3 a 4 puntos breves numerados con los argumentos, etapas o fundamentos.",
-          "3) Cierre: 1 frase de conclusión."
-        );
+        base.push("FORMATO DESARROLLO: 1) Primera línea OBLIGATORIA: IDEA CLAVE: [tesis en 1 frase]. 2) 3-4 puntos numerados. 3) Cierre: 1 frase.");
       } else {
-        base.push("Responde directo al grano en puntos cortos y claros. Si hay una conclusión o dato puntual, colócalo en la primera línea iniciando con 'RESPUESTA: '.");
+        base.push("Responde directo al grano en puntos cortos. Si hay conclusión puntual, inicia la primera línea con 'RESPUESTA: '.");
       }
       return base.join("\n");
     }
@@ -762,10 +982,8 @@
       const firstIdx = lines.findIndex(l => l.trim().length > 0);
       if (firstIdx === -1) {
         const a = document.createElement("div");
-        a.className = "answer-body";
-        a.textContent = "(Sin respuesta)";
-        container.appendChild(a);
-        return;
+        a.className = "answer-body"; a.textContent = "(Sin respuesta)";
+        container.appendChild(a); return;
       }
       const firstLine = lines[firstIdx].trim();
       const isVerdict = /^(RESPUESTA:|SOLUCI[OÓ]N:|IDEA CLAVE:|DEFINICI[OÓ]N:|CLAVE:|COMPARATIVA:|VERDADERO\b|FALSO\b|CONFIRMADO\b|CORRECCI[OÓ]N:|NO APARECE EN TUS FUENTES)/i.test(firstLine);
@@ -789,18 +1007,14 @@
     }
 
     function renderIndexDrawer() {
-      if (!indexOpen || cards.length === 0) {
-        indexDrawer.classList.add("hidden");
-        return;
-      }
+      if (!indexOpen || cards.length === 0) { indexDrawer.classList.add("hidden"); return; }
       indexDrawer.classList.remove("hidden");
       indexDrawer.innerHTML = "";
       cards.forEach((c, idx) => {
         const item = document.createElement("button");
         item.type = "button";
         item.className = "index-item" + (idx === currentCardIdx ? " active" : "");
-        const title = `${idx + 1}. ${c.question.length > 40 ? c.question.slice(0, 39) + "…" : c.question}`;
-        item.appendChild(document.createTextNode(title));
+        item.appendChild(document.createTextNode(`${idx + 1}. ${c.question.length > 40 ? c.question.slice(0, 39) + "…" : c.question}`));
         const sub = document.createElement("span");
         sub.className = "index-sub";
         const activeView = c.views[c.activeTab] || c.views.original;
@@ -847,12 +1061,11 @@
       if (card.views.short || card.views.audit) {
         const tabs = document.createElement("div");
         tabs.className = "view-tabs";
-        const defs = [
+        [
           { key: "original", label: "📄" },
           ...(card.views.short ? [{ key: "short", label: "✂" }] : []),
           ...(card.views.audit ? [{ key: "audit", label: "🧠" }] : [])
-        ];
-        defs.forEach(d => {
+        ].forEach(d => {
           const tb = document.createElement("button");
           tb.type = "button";
           tb.className = "tab-btn" + (card.activeTab === d.key ? " active" : "");
@@ -870,13 +1083,13 @@
         im.className = "card-img";
         im.src = card.image.dataUrl;
         im.alt = "Foto enviada";
+        im.onclick = () => im.classList.toggle("expanded");
         iw.appendChild(im);
         activeCardEl.appendChild(iw);
       }
 
       const qEl = document.createElement("div");
-      qEl.className = "q";
-      qEl.textContent = card.question;
+      qEl.className = "q"; qEl.textContent = card.question;
       activeCardEl.appendChild(qEl);
 
       const view = card.views[card.activeTab] || card.views.original;
@@ -903,29 +1116,21 @@
       if (!card.views.original.loading && !card.views.original.error) {
         const actions = document.createElement("div");
         actions.className = "card-actions";
-
         const auditBtn = document.createElement("button");
-        auditBtn.type = "button";
-        auditBtn.className = "act-btn pro";
-        auditBtn.disabled = isLoading;
+        auditBtn.type = "button"; auditBtn.className = "act-btn pro"; auditBtn.disabled = isLoading;
         auditBtn.textContent = card.views.audit ? "🧠 Pro ✓" : "🧠 Pro";
         auditBtn.onclick = () => {
           if (card.views.audit && !card.views.audit.error) { card.activeTab = "audit"; renderDeck(); }
           else runAuditOnCard(card);
         };
-
         const shortBtn = document.createElement("button");
-        shortBtn.type = "button";
-        shortBtn.className = "act-btn short";
-        shortBtn.disabled = isLoading;
+        shortBtn.type = "button"; shortBtn.className = "act-btn short"; shortBtn.disabled = isLoading;
         shortBtn.textContent = card.views.short ? "✂ Corto ✓" : "✂ Corto";
         shortBtn.onclick = () => {
           if (card.views.short && !card.views.short.error) { card.activeTab = "short"; renderDeck(); }
           else runShortenOnCard(card);
         };
-
-        actions.appendChild(auditBtn);
-        actions.appendChild(shortBtn);
+        actions.appendChild(auditBtn); actions.appendChild(shortBtn);
         activeCardEl.appendChild(actions);
       }
     }
@@ -956,47 +1161,36 @@
       }
     }, { passive: true });
 
-    // --- CONVERSOR LOCAL DE OFFICE (.docx, .pptx, .xlsx, .odt, .odp) Y FOTOS A MARKDOWN ---
     async function inflateRaw(compBytes) {
       const ds = new DecompressionStream("deflate-raw");
       const writer = ds.writable.getWriter();
-      writer.write(compBytes);
-      writer.close();
+      writer.write(compBytes); writer.close();
       return new Uint8Array(await new Response(ds.readable).arrayBuffer());
     }
 
     async function unzipOfficeEntries(arrayBuffer) {
-      const bytes = new Uint8Array(arrayBuffer);
-      const view = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer), view = new DataView(arrayBuffer);
       let eocd = -1;
-      const minEocd = Math.max(0, bytes.length - 65557);
-      for (let i = bytes.length - 22; i >= minEocd; i--) {
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
         if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocd = i; break; }
       }
-      if (eocd === -1) throw new Error("El archivo no es un paquete Office válido.");
+      if (eocd === -1) throw new Error("Archivo Office inválido.");
       const totalEntries = view.getUint16(eocd + 10, true);
       let p = view.getUint32(eocd + 16, true);
-      const dec = new TextDecoder("utf-8");
-      const entries = {};
-
+      const dec = new TextDecoder("utf-8"), entries = {};
       for (let idx = 0; idx < totalEntries; idx++) {
         if (p + 46 > bytes.length || view.getUint32(p, true) !== 0x02014b50) break;
-        const method = view.getUint16(p + 10, true);
-        const compSize = view.getUint32(p + 20, true);
-        const nameLen = view.getUint16(p + 28, true);
-        const extraLen = view.getUint16(p + 30, true);
-        const commentLen = view.getUint16(p + 32, true);
-        const localOffset = view.getUint32(p + 42, true);
+        const method = view.getUint16(p + 10, true), compSize = view.getUint32(p + 20, true);
+        const nameLen = view.getUint16(p + 28, true), extraLen = view.getUint16(p + 30, true);
+        const commentLen = view.getUint16(p + 32, true), localOffset = view.getUint32(p + 42, true);
         const name = dec.decode(bytes.subarray(p + 46, p + 46 + nameLen));
-
         entries[name] = async () => {
-          const lNameLen = view.getUint16(localOffset + 26, true);
-          const lExtraLen = view.getUint16(localOffset + 28, true);
+          const lNameLen = view.getUint16(localOffset + 26, true), lExtraLen = view.getUint16(localOffset + 28, true);
           const start = localOffset + 30 + lNameLen + lExtraLen;
           const compSlice = bytes.subarray(start, start + compSize);
           if (method === 0) return dec.decode(compSlice);
           if (method === 8) return dec.decode(await inflateRaw(compSlice));
-          throw new Error("Compresión ZIP no soportada");
+          throw new Error("Compresión no soportada");
         };
         p += 46 + nameLen + extraLen + commentLen;
       }
@@ -1023,7 +1217,6 @@
       const doc = new DOMParser().parseFromString(xmlStr, "application/xml");
       const body = doc.getElementsByTagNameNS("*", "body")[0] || doc.documentElement;
       const lines = [];
-
       function processParagraph(pNode) {
         const txt = extractXmlParagraphText(pNode);
         if (!txt) return "";
@@ -1035,7 +1228,6 @@
         if (pNode.getElementsByTagNameNS("*", "numPr")[0]) return "- " + txt;
         return txt;
       }
-
       function walkContainer(container) {
         for (let ch = container.firstChild; ch; ch = ch.nextSibling) {
           const ln = ch.localName;
@@ -1045,11 +1237,9 @@
           } else if (ln === "tbl") {
             const rows = ch.getElementsByTagNameNS("*", "tr");
             for (let r = 0; r < rows.length; r++) {
-              const cells = rows[r].getElementsByTagNameNS("*", "tc");
-              const rowCells = [];
+              const cells = rows[r].getElementsByTagNameNS("*", "tc"), rowCells = [];
               for (let c = 0; c < cells.length; c++) {
-                const ps = cells[c].getElementsByTagNameNS("*", "p");
-                const cellParts = [];
+                const ps = cells[c].getElementsByTagNameNS("*", "p"), cellParts = [];
                 for (let k = 0; k < ps.length; k++) {
                   const t = extractXmlParagraphText(ps[k]);
                   if (t) cellParts.push(t);
@@ -1058,9 +1248,7 @@
               }
               if (rowCells.some(Boolean)) lines.push(rowCells.join(" | "));
             }
-          } else if (ch.childNodes && ch.childNodes.length) {
-            walkContainer(ch);
-          }
+          } else if (ch.childNodes && ch.childNodes.length) walkContainer(ch);
         }
       }
       walkContainer(body);
@@ -1070,7 +1258,6 @@
     async function extractOfficeToMarkdown(file, ext) {
       const entries = await unzipOfficeEntries(await file.arrayBuffer());
       const parts = [`# ${file.name}`];
-
       if (ext === "docx") {
         if (!entries["word/document.xml"]) throw new Error("Archivo .docx inválido");
         const mainText = parseDocxXml(await entries["word/document.xml"]());
@@ -1085,8 +1272,7 @@
           .sort((a, b) => parseInt(a.match(/slide(\d+)/i)[1], 10) - parseInt(b.match(/slide(\d+)/i)[1], 10));
         for (let i = 0; i < slideKeys.length; i++) {
           const doc = new DOMParser().parseFromString(await entries[slideKeys[i]](), "application/xml");
-          const ps = doc.getElementsByTagNameNS("*", "p");
-          const sLines = [];
+          const ps = doc.getElementsByTagNameNS("*", "p"), sLines = [];
           for (let j = 0; j < ps.length; j++) {
             const t = extractXmlParagraphText(ps[j]);
             if (t) sLines.push("- " + t);
@@ -1103,16 +1289,12 @@
         const sheetKeys = Object.keys(entries).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k)).sort();
         for (let i = 0; i < sheetKeys.length; i++) {
           const doc = new DOMParser().parseFromString(await entries[sheetKeys[i]](), "application/xml");
-          const rows = doc.getElementsByTagNameNS("*", "row");
-          const rLines = [];
+          const rows = doc.getElementsByTagNameNS("*", "row"), rLines = [];
           for (let r = 0; r < rows.length; r++) {
-            const cells = rows[r].getElementsByTagNameNS("*", "c");
-            const vals = [];
+            const cells = rows[r].getElementsByTagNameNS("*", "c"), vals = [];
             for (let c = 0; c < cells.length; c++) {
-              const cell = cells[c];
-              const tAttr = cell.getAttribute("t") || "";
-              const vNode = cell.getElementsByTagNameNS("*", "v")[0];
-              const isNode = cell.getElementsByTagNameNS("*", "is")[0];
+              const cell = cells[c], tAttr = cell.getAttribute("t") || "";
+              const vNode = cell.getElementsByTagNameNS("*", "v")[0], isNode = cell.getElementsByTagNameNS("*", "is")[0];
               let val = "";
               if (tAttr === "s" && vNode) val = shared[parseInt(vNode.textContent || "0", 10)] || "";
               else if (tAttr === "inlineStr" && isNode) val = (isNode.textContent || "").trim();
@@ -1126,41 +1308,29 @@
       } else if (ext === "odt" || ext === "odp") {
         if (!entries["content.xml"]) throw new Error("No se encontró content.xml");
         const doc = new DOMParser().parseFromString(await entries["content.xml"](), "application/xml");
-        const nodes = doc.querySelectorAll("h, p, text\\:h, text\\:p");
         const oLines = [];
-        nodes.forEach(n => {
+        doc.querySelectorAll("h, p, text\\:h, text\\:p").forEach(n => {
           const t = (n.textContent || "").trim();
           if (t) oLines.push(n.localName === "h" ? "## " + t : t);
         });
         if (oLines.length) parts.push(oLines.join("\n\n"));
       }
-
       const finalMd = parts.join("\n\n").trim();
-      if (finalMd.length <= file.name.length + 5) {
-        throw new Error(`"${file.name}" no contiene texto seleccionable.`);
-      }
+      if (finalMd.length <= file.name.length + 5) throw new Error(`"${file.name}" no contiene texto seleccionable.`);
       return new Blob([finalMd], { type: "text/markdown" });
     }
 
     async function extractImageToMarkdownBlob(file) {
-      const img = await compressImageFile(file, 1600, 0.86);
+      const img = await compressImageFile(file, 1500, 0.85);
       const { reply } = await callGemini({
-        modelId: "gemini-3.5-flash-lite",
-        thinkLvl: "minimal",
+        modelId: "gemini-3.5-flash-lite", thinkLvl: "minimal",
         sysText: "Transcribe de forma 100% fiel y completa todo el texto, títulos, esquemas y tablas de esta imagen en formato Markdown limpio en español. No agregues información externa.",
-        contents: [{
-          role: "user",
-          parts: [
-            { inline_data: { mime_type: img.mimeType, data: img.base64 } },
-            { text: `Transcribe el contenido completo de la imagen "${file.name}" en Markdown.` }
-          ]
-        }],
+        contents: [{ role: "user", parts: [{ inline_data: { mime_type: img.mimeType, data: img.base64 } }, { text: `Transcribe "${file.name}" en Markdown.` }] }],
         useRag: false
       });
       return new Blob([`# ${file.name}\n\n${reply}`], { type: "text/markdown" });
     }
 
-    // --- API GEMINI + FILE SEARCH ---
     async function apiJson(url, options = {}) {
       const res = await fetch(url, options);
       const raw = await res.text();
@@ -1172,11 +1342,7 @@
 
     function getSafeMimeType(fileName) {
       const ext = (fileName.split(".").pop() || "").toLowerCase();
-      const map = {
-        md: "text/markdown", markdown: "text/markdown", txt: "text/plain",
-        csv: "text/csv", json: "application/json", xml: "application/xml",
-        html: "text/html", htm: "text/html", pdf: "application/pdf", rtf: "application/rtf"
-      };
+      const map = { md: "text/markdown", markdown: "text/markdown", txt: "text/plain", csv: "text/csv", json: "application/json", xml: "application/xml", html: "text/html", htm: "text/html", pdf: "application/pdf", rtf: "application/rtf" };
       return map[ext] || "text/plain";
     }
 
@@ -1189,25 +1355,18 @@
         const stores = storesData.fileSearchStores || [];
         const found = stores.find(s => s.displayName === STORE_DISPLAY) || stores[0] || null;
         activeStoreName = found ? found.name : null;
-
         if (!activeStoreName) {
-          activeDocs = [];
-          renderDocs();
+          activeDocs = []; renderDocs();
           sourceStatus.textContent = "Sin fuentes aún.";
-          updateSourcesBtn();
-          return;
+          updateSourcesBtn(); return;
         }
-
         let allDocs = [], pageToken = "";
         do {
-          const qs = pageToken
-            ? `pageSize=20&pageToken=${encodeURIComponent(pageToken)}&key=${encodeURIComponent(apiKey)}`
-            : `pageSize=20&key=${encodeURIComponent(apiKey)}`;
+          const qs = pageToken ? `pageSize=20&pageToken=${encodeURIComponent(pageToken)}&key=${encodeURIComponent(apiKey)}` : `pageSize=20&key=${encodeURIComponent(apiKey)}`;
           const docsData = await apiJson(`${API_BASE}/${activeStoreName}/documents?${qs}`);
           if (docsData.documents) allDocs = allDocs.concat(docsData.documents);
           pageToken = docsData.nextPageToken || "";
         } while (pageToken);
-
         activeDocs = allDocs;
         renderDocs();
         sourceStatus.textContent = activeDocs.length ? `✅ ${activeDocs.length} fuente(s) lista(s)` : "Carpeta vacía.";
@@ -1221,45 +1380,32 @@
       if (activeStoreName) return activeStoreName;
       const apiKey = getKey();
       const created = await apiJson(`${API_BASE}/fileSearchStores?key=${encodeURIComponent(apiKey)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ displayName: STORE_DISPLAY })
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ displayName: STORE_DISPLAY })
       });
       activeStoreName = created.name;
       return activeStoreName;
     }
 
     async function uploadBlobToStore(blob, fileName, mimeType) {
-      if (blob.size > 100 * 1024 * 1024) throw new Error(`"${fileName}" supera el límite de 100 MB.`);
-      const apiKey = getKey();
-      const storeName = await ensureStore();
+      if (blob.size > 100 * 1024 * 1024) throw new Error(`"${fileName}" supera 100 MB.`);
+      const apiKey = getKey(), storeName = await ensureStore();
       const cleanMime = (mimeType || "text/plain").split(";")[0].trim();
       const boundary = "watchgemini" + Date.now() + Math.random().toString(16).slice(2);
       const metadata = JSON.stringify({ displayName: fileName });
-
       const bodyBlob = new Blob([
         `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n`,
         `--${boundary}\r\nContent-Type: ${cleanMime}\r\n\r\n`,
-        blob,
-        `\r\n--${boundary}--`
+        blob, `\r\n--${boundary}--`
       ]);
-
       sourceStatus.textContent = `Subiendo "${fileName}"...`;
-      let op = await apiJson(
-        `${UPLOAD_BASE}/${storeName}:uploadToFileSearchStore?uploadType=multipart&key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
-          body: bodyBlob
-        }
-      );
-
+      let op = await apiJson(`${UPLOAD_BASE}/${storeName}:uploadToFileSearchStore?uploadType=multipart&key=${encodeURIComponent(apiKey)}`, {
+        method: "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body: bodyBlob
+      });
       let tries = 0;
       while (op && !op.done && op.name && tries < 60) {
         sourceStatus.textContent = `Indexando "${fileName}"...`;
         await new Promise(r => setTimeout(r, 1500));
-        const opPath = op.name.replace(/^\/+/, "");
-        op = await apiJson(`${API_BASE}/${opPath}?key=${encodeURIComponent(apiKey)}`);
+        op = await apiJson(`${API_BASE}/${op.name.replace(/^\/+/, "")}?key=${encodeURIComponent(apiKey)}`);
         tries++;
       }
       if (op && op.error) throw new Error(op.error.message || "Error al indexar");
@@ -1280,19 +1426,14 @@
     function renderDocs() {
       docList.innerHTML = "";
       activeDocs.forEach(doc => {
-        const row = document.createElement("div");
-        row.className = "doc-item";
+        const row = document.createElement("div"); row.className = "doc-item";
         const span = document.createElement("span");
         const prefix = doc.state === "STATE_FAILED" ? "❌ " : doc.state === "STATE_PENDING" ? "⏳ " : "";
         span.textContent = prefix + (doc.displayName || doc.name.split("/").pop());
         const del = document.createElement("button");
-        del.className = "del-btn";
-        del.type = "button";
-        del.textContent = "Borrar";
+        del.className = "del-btn"; del.type = "button"; del.textContent = "Borrar";
         del.onclick = () => deleteDoc(doc.name);
-        row.appendChild(span);
-        row.appendChild(del);
-        docList.appendChild(row);
+        row.appendChild(span); row.appendChild(del); docList.appendChild(row);
       });
     }
 
@@ -1304,26 +1445,11 @@
         generationConfig: { thinkingConfig: { thinkingLevel: thinkLvl } }
       };
       if (useRag) payload.tools = [{ fileSearch: { fileSearchStoreNames: [activeStoreName] } }];
-
-      const data = await apiJson(
-        `${API_BASE}/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }
-      );
-
+      const data = await apiJson(`${API_BASE}/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      });
       const cand = data.candidates?.[0] || {};
-      const parts = cand.content?.parts || [];
-      const reply = parts
-        .filter(p => !p.thought && p.text)
-        .map(p => p.text)
-        .join("\n")
-        .replace(/\*\*/g, "")
-        .replace(/^#+\s*/gm, "")
-        .trim() || "(Sin respuesta)";
-
+      const reply = (cand.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join("\n").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim() || "(Sin respuesta)";
       const chunks = cand.groundingMetadata?.groundingChunks || [];
       const cited = [...new Set(chunks.map(c => c.retrievedContext?.title || c.retrievedContext?.uri).filter(Boolean))];
       return { reply, cited };
@@ -1339,36 +1465,24 @@
       const { type: qType, text } = analyzePrompt(rawText || defaultImgPrompt);
       const displayQuestion = rawText || "📷 Pregunta en foto";
 
-      isLoading = true;
-      sendBtn.disabled = true;
-      sendBtn.textContent = "⏳ Pensando...";
-      promptInput.value = "";
-      pendingImage = null;
-      updatePendingImageUI();
-      formatDrawer.classList.add("hidden");
-      displayDrawer.classList.add("hidden");
-      displayBtn.classList.remove("open");
-      indexOpen = false;
+      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "⏳ Pensando...";
+      promptInput.value = ""; pendingImage = null; updatePendingImageUI();
+      formatDrawer.classList.add("hidden"); displayDrawer.classList.add("hidden");
+      photoDrawer.classList.add("hidden"); displayBtn.classList.remove("open"); indexOpen = false;
 
-      const loadingMsg = imgAttachment
-        ? "Analizando foto..."
-        : (qType === "combo" ? "Evaluando 1-2-3..." : qType === "comp" ? "Comparando..." : qType === "def" ? "Definiendo..." : "Pensando...");
-
+      const loadingMsg = imgAttachment ? "Analizando foto..." : (qType === "combo" ? "Evaluando 1-2-3..." : qType === "comp" ? "Comparando..." : qType === "def" ? "Definiendo..." : "Pensando...");
       const newCard = {
         id: Date.now(), question: displayQuestion, rawPrompt: text, qType, modelMode: mode, activeTab: "original",
         image: imgAttachment,
         views: { original: { text: "", cited: [], loading: true, loadingText: loadingMsg, error: null }, short: null, audit: null }
       };
 
-      cards.push(newCard);
-      currentCardIdx = cards.length - 1;
+      cards.push(newCard); currentCardIdx = cards.length - 1;
       renderDeck("left");
       deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
 
       const userParts = [];
-      if (imgAttachment) {
-        userParts.push({ inline_data: { mime_type: imgAttachment.mimeType, data: imgAttachment.base64 } });
-      }
+      if (imgAttachment) userParts.push({ inline_data: { mime_type: imgAttachment.mimeType, data: imgAttachment.base64 } });
       userParts.push({ text });
 
       const requestContents = [...chatHistory, { role: "user", parts: userParts }];
@@ -1386,13 +1500,12 @@
         chatHistory.push({ role: "model", parts: [{ text: reply }] });
         newCard.views.original = { text: reply, cited, loading: false, error: null };
         buzz(30);
+        pushCloudState();
       } catch (err) {
         chatHistory.pop();
         newCard.views.original = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false;
-        sendBtn.disabled = false;
-        sendBtn.textContent = "➤ Enviar";
+        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
         renderDeck();
         deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1400,42 +1513,32 @@
 
     async function runAuditOnCard(card) {
       if (isLoading) return;
-      isLoading = true;
-      sendBtn.disabled = true;
-      sendBtn.textContent = "🧠 Auditando...";
-
+      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "🧠 Auditando...";
       card.views.audit = { text: "", cited: [], loading: true, loadingText: "Auditando Pro...", error: null };
-      card.activeTab = "audit";
-      renderDeck();
+      card.activeTab = "audit"; renderDeck();
 
       const useRag = useSources && !!activeStoreName && getActiveDocCount() > 0;
       const auditSys = [
-        "Eres un auditor riguroso en español. Revisa si la respuesta previa tiene errores, trampas de redacción (EXCEPTO, INCORRECTA, siempre/nunca, 'ninguna de las anteriores') o contradicciones.",
-        useRag ? "Básate EXCLUSIVAMENTE en las fuentes de File Search. Si no consta en las fuentes, inicia con 'NO APARECE EN TUS FUENTES'." : "Evalúa con máximo rigor lógico y conceptual.",
+        "Eres un auditor riguroso en español. Revisa si la respuesta previa tiene errores, trampas (EXCEPTO, INCORRECTA, siempre/nunca, 'ninguna de las anteriores') o contradicciones.",
+        useRag ? "Básate EXCLUSIVAMENTE en las fuentes de File Search. Si no consta en las fuentes, inicia con 'NO APARECE EN TUS FUENTES'." : "Evalúa con máximo rigor lógico.",
         "Primera línea OBLIGATORIA: 'CONFIRMADO: [veredicto exacto]' si está correcta, o 'CORRECCIÓN: [veredicto corregido]' si había error.",
         "Debajo explica brevemente en 2 a 4 puntos cortos qué verificaste o corregiste. Sin asteriscos ni tablas."
       ].join("\n");
 
       const prompt = `PREGUNTA ORIGINAL (${TYPE_BADGES[card.qType] || card.qType}):\n${card.rawPrompt || card.question}\n\nRESPUESTA PREVIA A AUDITAR:\n${card.views.original.text}`;
       const auditParts = [];
-      if (card.image) {
-        auditParts.push({ inline_data: { mime_type: card.image.mimeType, data: card.image.base64 } });
-      }
+      if (card.image?.base64) auditParts.push({ inline_data: { mime_type: card.image.mimeType || "image/jpeg", data: card.image.base64 } });
       auditParts.push({ text: prompt });
 
       try {
-        const { reply, cited } = await callGemini({
-          modelId: "gemini-4-hydrogen", thinkLvl: "medium", sysText: auditSys,
-          contents: [{ role: "user", parts: auditParts }], useRag
-        });
+        const { reply, cited } = await callGemini({ modelId: "gemini-4-hydrogen", thinkLvl: "medium", sysText: auditSys, contents: [{ role: "user", parts: auditParts }], useRag });
         card.views.audit = { text: reply, cited, loading: false, error: null };
         buzz(35);
+        pushCloudState();
       } catch (err) {
         card.views.audit = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false;
-        sendBtn.disabled = false;
-        sendBtn.textContent = "➤ Enviar";
+        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
         renderDeck();
         deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1443,35 +1546,21 @@
 
     async function runShortenOnCard(card) {
       if (isLoading) return;
-      isLoading = true;
-      sendBtn.disabled = true;
-      sendBtn.textContent = "✂ Resumiendo...";
-
+      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "✂ Resumiendo...";
       card.views.short = { text: "", cited: card.views.original.cited || [], loading: true, loadingText: "Resumiendo...", error: null };
-      card.activeTab = "short";
-      renderDeck();
+      card.activeTab = "short"; renderDeck();
 
-      const shortSys = [
-        "Eres un editor experto en textos ultra breves para un reloj inteligente.",
-        "Conserva EXACTAMENTE la primera línea de veredicto (RESPUESTA:, SOLUCIÓN:, DEFINICIÓN:, CLAVE:, VERDADERO, FALSO, etc.).",
-        "Debajo resume la explicación en MÁXIMO 3 líneas telegráficas cortas sin perder datos clave, fechas, números ni el motivo de los falsos. Sin asteriscos ni tablas."
-      ].join("\n");
-
+      const shortSys = "Conserva EXACTAMENTE la primera línea de veredicto (RESPUESTA:, SOLUCIÓN:, DEFINICIÓN:, CLAVE:, VERDADERO, FALSO, etc.) y debajo resume la explicación en MÁXIMO 3 líneas telegráficas cortas sin perder datos clave. Sin asteriscos ni tablas.";
       const prompt = `PREGUNTA:\n${card.question}\n\nRESPUESTA A COMPRIMIR:\n${card.views.original.text}`;
-
       try {
-        const { reply } = await callGemini({
-          modelId: "gemini-3.5-flash-lite", thinkLvl: "minimal", sysText: shortSys,
-          contents: [{ role: "user", parts: [{ text: prompt }] }], useRag: false
-        });
+        const { reply } = await callGemini({ modelId: "gemini-3.5-flash-lite", thinkLvl: "minimal", sysText: shortSys, contents: [{ role: "user", parts: [{ text: prompt }] }], useRag: false });
         card.views.short = { text: reply, cited: card.views.original.cited || [], loading: false, error: null };
         buzz(22);
+        pushCloudState();
       } catch (err) {
         card.views.short = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false;
-        sendBtn.disabled = false;
-        sendBtn.textContent = "➤ Enviar";
+        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
         renderDeck();
         deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -1479,22 +1568,12 @@
 
     let fabAction = "down";
     function updateFab() {
-      if (chatView.classList.contains("hidden") || cards.length === 0) {
-        fabBtn.classList.remove("show");
-        return;
-      }
-      const compRect = composerSec.getBoundingClientRect();
-      const deckRect = deckSection.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (compRect.top > vh - 30) {
-        fabAction = "down"; fabBtn.textContent = "↓ ✏"; fabBtn.classList.add("show");
-      } else if (deckRect.bottom < 40) {
-        fabAction = "up"; fabBtn.textContent = "↑ 📄"; fabBtn.classList.add("show");
-      } else {
-        fabBtn.classList.remove("show");
-      }
+      if (chatView.classList.contains("hidden") || cards.length === 0) { fabBtn.classList.remove("show"); return; }
+      const compRect = composerSec.getBoundingClientRect(), deckRect = deckSection.getBoundingClientRect(), vh = window.innerHeight;
+      if (compRect.top > vh - 30) { fabAction = "down"; fabBtn.textContent = "↓ ✏"; fabBtn.classList.add("show"); }
+      else if (deckRect.bottom < 40) { fabAction = "up"; fabBtn.textContent = "↑ 📄"; fabBtn.classList.add("show"); }
+      else fabBtn.classList.remove("show");
     }
-
     window.addEventListener("scroll", updateFab, { passive: true });
     fabBtn.onclick = () => {
       if (fabAction === "down") composerSec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1505,7 +1584,13 @@
       const hasKey = !!getKey();
       setupView.classList.toggle("hidden", hasKey);
       chatView.classList.toggle("hidden", !hasKey);
-      if (hasKey) { loadSources(); renderDeck(); }
+      if (hasKey) {
+        loadLocalSyncCache();
+        renderDeck();
+        renderCloudPhotoGallery();
+        loadSources();
+        pullCloudState(false);
+      }
       updateFab();
     }
 
@@ -1518,60 +1603,63 @@
     };
 
     topStatusBtn.onclick = () => composerSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    syncNowBtn.onclick = () => pullCloudState(true);
     prevCardBtn.onclick = () => goToCard(currentCardIdx - 1, "right");
     nextCardBtn.onclick = () => goToCard(currentCardIdx + 1, "left");
     counterBtn.onclick = () => { indexOpen = !indexOpen; renderDeck(); };
     sendBtn.onclick = sendPrompt;
 
-    // Eventos de Cámara y Galería en pantalla principal
     camPromptBtn.onclick = () => camPromptInput.click();
-    galPromptBtn.onclick = () => galPromptInput.click();
-    camPromptInput.onchange = (e) => {
-      handlePromptImageSelect(e.target.files?.[0], "cam");
-      camPromptInput.value = "";
+    galPromptBtn.onclick = () => {
+      const willOpen = photoDrawer.classList.contains("hidden");
+      formatDrawer.classList.add("hidden");
+      displayDrawer.classList.add("hidden");
+      displayBtn.classList.remove("open");
+      photoDrawer.classList.toggle("hidden", !willOpen);
+      if (willOpen) { renderCloudPhotoGallery(); pullCloudState(false); }
     };
-    galPromptInput.onchange = (e) => {
-      handlePromptImageSelect(e.target.files?.[0], "gal");
-      galPromptInput.value = "";
+    pickLocalPhotoBtn.onclick = () => galPromptInput.click();
+    takeCloudPhotoBtn.onclick = () => camPromptInput.click();
+
+    camPromptInput.onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "cam"); camPromptInput.value = ""; };
+    galPromptInput.onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "gal"); galPromptInput.value = ""; };
+
+    sendToWatchOnlyBtn.onclick = async () => {
+      if (!pendingImage) return;
+      sendToWatchOnlyBtn.disabled = true; sendToWatchOnlyBtn.textContent = "⏳...";
+      await pushCloudState();
+      sendToWatchOnlyBtn.disabled = false; sendToWatchOnlyBtn.textContent = "📲 Al reloj";
+      pendingImage = null; updatePendingImageUI();
+      alert("✅ Foto enviada a la galería del reloj. Toca 🖼 en el reloj para verla.");
     };
-    clearImgBtn.onclick = () => {
-      pendingImage = null;
-      updatePendingImageUI();
-    };
+    clearImgBtn.onclick = () => { pendingImage = null; updatePendingImageUI(); };
 
     sourcesBtn.onclick = () => {
       if (getActiveDocCount() === 0) {
-        alert("Aún no tienes fuentes cargadas. Abre '⚙ Fuentes y Ajustes' abajo para subir archivos o fotos de apuntes.");
+        alert("Aún no tienes fuentes cargadas. Abre '⚙ Fuentes y Ajustes' abajo para subir archivos o fotos.");
         return;
       }
-      useSources = !useSources;
-      updateSourcesBtn();
+      useSources = !useSources; updateSourcesBtn();
     };
-
     modeBtn.onclick = () => { mode = mode === "fast" ? "smart" : "fast"; applyMode(); };
 
     formatBtn.onclick = () => {
       const willOpen = formatDrawer.classList.contains("hidden");
-      displayDrawer.classList.add("hidden");
-      displayBtn.classList.remove("open");
-      formatDrawer.classList.toggle("hidden", !willOpen);
+      displayDrawer.classList.add("hidden"); photoDrawer.classList.add("hidden");
+      displayBtn.classList.remove("open"); formatDrawer.classList.toggle("hidden", !willOpen);
     };
-
     displayBtn.onclick = () => {
       const willOpen = displayDrawer.classList.contains("hidden");
-      formatDrawer.classList.add("hidden");
-      displayDrawer.classList.toggle("hidden", !willOpen);
-      displayBtn.classList.toggle("open", willOpen);
+      formatDrawer.classList.add("hidden"); photoDrawer.classList.add("hidden");
+      displayDrawer.classList.toggle("hidden", !willOpen); displayBtn.classList.toggle("open", willOpen);
     };
-
-    clearBtn.onclick = () => {
-      if (cards.length > 0 && !confirm("¿Limpiar las respuestas de esta sesión?")) return;
+    clearBtn.onclick = async () => {
+      if (cards.length > 0 && !confirm("¿Limpiar las respuestas de esta sesión (también en el reloj)?")) return;
       chatHistory = []; cards = []; currentCardIdx = -1; indexOpen = false;
-      pendingImage = null;
-      updatePendingImageUI();
-      renderDeck();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      updateFab();
+      pendingImage = null; updatePendingImageUI();
+      saveLocalSyncCache(); renderDeck();
+      window.scrollTo({ top: 0, behavior: "smooth" }); updateFab();
+      await pushCloudState();
     };
 
     document.getElementById("fontDown").onclick = () => { fontSize -= 2; applyFont(); };
@@ -1581,20 +1669,16 @@
 
     async function processAndUploadFiles(files) {
       if (isUploading || !files.length) return;
-      isUploading = true;
-      uploadFileBtn.disabled = true;
-      uploadTextBtn.disabled = true;
-      camSourceBtn.disabled = true;
+      isUploading = true; uploadFileBtn.disabled = true; uploadTextBtn.disabled = true; camSourceBtn.disabled = true;
       try {
         for (const file of files) {
           const ext = (file.name.split(".").pop() || "").toLowerCase();
           const isImg = (file.type && file.type.startsWith("image/")) || ["jpg", "jpeg", "png", "webp", "heic", "heif", "bmp"].includes(ext);
-
           if (["m4a", "mp3", "wav", "ogg", "mp4", "mov", "webm"].includes(ext)) {
             throw new Error(`"${file.name}" es audio/video. Transcríbelo en aistudio.google.com y pégalo abajo.`);
           }
           if (["doc", "ppt", "xls"].includes(ext)) {
-            throw new Error(`"${file.name}" es formato Office antiguo (.${ext}). Guárdalo como .${ext}x, .pdf o .md antes de subir.`);
+            throw new Error(`"${file.name}" es formato Office antiguo (.${ext}). Guárdalo como .${ext}x, .pdf o .md.`);
           }
           if (isImg) {
             sourceStatus.textContent = `📷 Transcribiendo foto "${file.name}"...`;
@@ -1610,27 +1694,20 @@
           }
         }
         document.getElementById("fileInput").value = "";
-        useSources = true;
-        await loadSources();
-        sourceStatus.textContent = files.length === 1
-          ? `✅ "${files[0].name}" lista para consultar`
-          : `✅ ${files.length} archivos listos para consultar`;
+        useSources = true; await loadSources();
+        sourceStatus.textContent = files.length === 1 ? `✅ "${files[0].name}" lista para consultar` : `✅ ${files.length} archivos listos para consultar`;
       } catch (err) {
         sourceStatus.textContent = "Error al subir: " + err.message;
       } finally {
-        isUploading = false;
-        uploadFileBtn.disabled = false;
-        uploadTextBtn.disabled = false;
-        camSourceBtn.disabled = false;
+        isUploading = false; uploadFileBtn.disabled = false; uploadTextBtn.disabled = false; camSourceBtn.disabled = false;
       }
     }
 
     uploadFileBtn.onclick = () => {
       const files = Array.from(document.getElementById("fileInput").files || []);
-      if (!files.length) { sourceStatus.textContent = "Elige al menos un archivo o foto primero."; return; }
+      if (!files.length) { sourceStatus.textContent = "Elige al menos un archivo o foto."; return; }
       processAndUploadFiles(files);
     };
-
     camSourceBtn.onclick = () => camSourceInput.click();
     camSourceInput.onchange = (e) => {
       const files = Array.from(e.target.files || []);
@@ -1644,36 +1721,26 @@
       const body = document.getElementById("noteBody").value.trim();
       if (!body) { sourceStatus.textContent = "Pega algún texto primero."; return; }
       const fileName = /\.(md|txt)$/i.test(titleRaw) ? titleRaw : (titleRaw + ".md");
-
-      isUploading = true;
-      uploadFileBtn.disabled = true;
-      uploadTextBtn.disabled = true;
+      isUploading = true; uploadFileBtn.disabled = true; uploadTextBtn.disabled = true;
       try {
-        const blob = new Blob([body], { type: "text/markdown" });
-        await uploadBlobToStore(blob, fileName, "text/markdown");
-        document.getElementById("noteTitle").value = "";
-        document.getElementById("noteBody").value = "";
-        useSources = true;
-        await loadSources();
+        await uploadBlobToStore(new Blob([body], { type: "text/markdown" }), fileName, "text/markdown");
+        document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = "";
+        useSources = true; await loadSources();
         sourceStatus.textContent = `✅ "${fileName}" lista para consultar`;
       } catch (err) {
         sourceStatus.textContent = "Error al guardar texto: " + err.message;
       } finally {
-        isUploading = false;
-        uploadFileBtn.disabled = false;
-        uploadTextBtn.disabled = false;
+        isUploading = false; uploadFileBtn.disabled = false; uploadTextBtn.disabled = false;
       }
     };
 
     document.getElementById("refreshDocsBtn").onclick = loadSources;
-
     document.getElementById("syncBtn").onclick = () => {
       const k = getKey();
       if (!k) return;
       location.hash = "key=" + encodeURIComponent(k);
       alert("Listo. Guarda esta página en Marcadores de Samsung Internet en tu celular.");
     };
-
     document.getElementById("resetKeyBtn").onclick = () => {
       if (confirm("¿Borrar la API Key de este dispositivo?")) {
         localStorage.removeItem(KEY_STORAGE);
@@ -1681,15 +1748,13 @@
       }
     };
 
-    applyFont();
-    applyTheme();
-    applyBrightness();
-    applyVibrate();
-    applyMode();
-    applyFormat();
-    updateSourcesBtn();
-    syncWakeLock();
-    updateView();
+    // Auto-sincronización cada 15s mientras la pantalla esté activa
+    setInterval(() => {
+      if (document.visibilityState === "visible" && getKey()) pullCloudState(false);
+    }, 15000);
+
+    applyFont(); applyTheme(); applyBrightness(); applyVibrate();
+    applyMode(); applyFormat(); updateSourcesBtn(); syncWakeLock(); updateView();
   </script>
 </body>
 </html>
