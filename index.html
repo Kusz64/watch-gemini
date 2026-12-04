@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="oled">
 <head>
@@ -60,8 +61,8 @@
     .anim-right{animation:slideRight .18s ease-out;}
     .card-top{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
     .tag{font-size:15px;font-weight:800;color:var(--text);background:var(--card-2);border:1.5px solid var(--border);border-radius:999px;padding:4px 12px;}
-    .view-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:10px;}
-    .tab-btn{flex:1;max-width:108px;padding:9px 10px;font-size:17px;font-weight:800;border-radius:16px;background:var(--card-2);border:2px solid var(--border);color:var(--muted);}
+    .view-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:10px;}
+    .tab-btn{flex:1;max-width:92px;padding:8px 8px;font-size:17px;font-weight:800;border-radius:15px;background:var(--card-2);border:2px solid var(--border);color:var(--muted);}
     .tab-btn.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
     .q{font-size:calc(var(--fs) - 3px);font-weight:700;color:var(--q-color);margin-bottom:10px;line-height:1.26;text-align:center;word-wrap:break-word;}
     .card-img-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;}
@@ -85,10 +86,11 @@
     .pulse-txt{font-size:18px;color:var(--muted);font-weight:700;}
     .src{margin-top:12px;padding-top:9px;border-top:1.5px solid var(--border);font-size:15.5px;font-weight:700;color:var(--ok-border);line-height:1.3;word-wrap:break-word;}
     .err{color:var(--err-border);font-weight:700;}
-    .card-actions{display:flex;gap:9px;margin-top:13px;}
-    .act-btn{flex:1;height:50px;border-radius:18px;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card-2);border:2px solid var(--border);color:var(--text);}
+    .card-actions{display:flex;gap:6px;margin-top:13px;}
+    .act-btn{flex:1;height:48px;border-radius:16px;font-size:15.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--card-2);border:2px solid var(--border);color:var(--text);padding:0 6px;white-space:nowrap;}
     .act-btn.pro{background:var(--pro-bg);border-color:var(--pro-border);color:var(--pro-text);}
     .act-btn.short{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
+    .act-btn.long{background:var(--lock-bg);border-color:var(--lock-border);color:var(--lock-text);}
     .act-btn:disabled{opacity:.4;}
     .h-rail{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5px 4px 7px;margin:6px 0 0;}
     .h-rail::-webkit-scrollbar{display:none;}
@@ -247,7 +249,7 @@
         <div class="panel">
           <h3>🔄 Sincronización Celular ↔ Reloj</h3>
           <div class="small-note">
-            Las preguntas, respuestas y fotos del celular aparecen solas en el reloj.<br>
+            Las preguntas, respuestas (incluyendo ✂ Corto, ➕ Largo y 🧠 Pro) y fotos del celular aparecen solas en el reloj.<br>
             • Toca <strong>🖼</strong> en el reloj para ver y usar las fotos del celular.<br>
             • Toca <strong>🔄</strong> arriba para sincronizar al instante.
           </div>
@@ -514,6 +516,7 @@
             views: {
               original: c.views.original ? { text: c.views.original.text, cited: c.views.original.cited || [], loading: false, error: c.views.original.error } : null,
               short: c.views.short && !c.views.short.loading ? { text: c.views.short.text, cited: c.views.short.cited || [], loading: false, error: null } : null,
+              long: c.views.long && !c.views.long.loading ? { text: c.views.long.text, cited: c.views.long.cited || [], loading: false, error: null } : null,
               audit: c.views.audit && !c.views.audit.loading ? { text: c.views.audit.text, cited: c.views.audit.cited || [], loading: false, error: null } : null
             }
           });
@@ -630,6 +633,7 @@
               const lc = byId.get(rc.id);
               if (!lc.views.audit && rc.views?.audit) { lc.views.audit = rc.views.audit; changed = true; }
               if (!lc.views.short && rc.views?.short) { lc.views.short = rc.views.short; changed = true; }
+              if (!lc.views.long && rc.views?.long) { lc.views.long = rc.views.long; changed = true; }
             }
           }
           cards.sort((a, b) => a.id - b.id);
@@ -1058,12 +1062,13 @@
       top.appendChild(tag);
       activeCardEl.appendChild(top);
 
-      if (card.views.short || card.views.audit) {
+      if (card.views.short || card.views.long || card.views.audit) {
         const tabs = document.createElement("div");
         tabs.className = "view-tabs";
         [
           { key: "original", label: "📄" },
           ...(card.views.short ? [{ key: "short", label: "✂" }] : []),
+          ...(card.views.long ? [{ key: "long", label: "➕" }] : []),
           ...(card.views.audit ? [{ key: "audit", label: "🧠" }] : [])
         ].forEach(d => {
           const tb = document.createElement("button");
@@ -1130,7 +1135,14 @@
           if (card.views.short && !card.views.short.error) { card.activeTab = "short"; renderDeck(); }
           else runShortenOnCard(card);
         };
-        actions.appendChild(auditBtn); actions.appendChild(shortBtn);
+        const longBtn = document.createElement("button");
+        longBtn.type = "button"; longBtn.className = "act-btn long"; longBtn.disabled = isLoading;
+        longBtn.textContent = card.views.long ? "➕ Largo ✓" : "➕ Largo";
+        longBtn.onclick = () => {
+          if (card.views.long && !card.views.long.error) { card.activeTab = "long"; renderDeck(); }
+          else runExtendOnCard(card);
+        };
+        actions.appendChild(auditBtn); actions.appendChild(shortBtn); actions.appendChild(longBtn);
         activeCardEl.appendChild(actions);
       }
     }
@@ -1474,7 +1486,7 @@
       const newCard = {
         id: Date.now(), question: displayQuestion, rawPrompt: text, qType, modelMode: mode, activeTab: "original",
         image: imgAttachment,
-        views: { original: { text: "", cited: [], loading: true, loadingText: loadingMsg, error: null }, short: null, audit: null }
+        views: { original: { text: "", cited: [], loading: true, loadingText: loadingMsg, error: null }, short: null, long: null, audit: null }
       };
 
       cards.push(newCard); currentCardIdx = cards.length - 1;
@@ -1559,6 +1571,40 @@
         pushCloudState();
       } catch (err) {
         card.views.short = { text: "", cited: [], loading: false, error: err.message };
+      } finally {
+        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        renderDeck();
+        deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    async function runExtendOnCard(card) {
+      if (isLoading) return;
+      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "➕ Extendiendo...";
+      card.views.long = { text: "", cited: card.views.original.cited || [], loading: true, loadingText: "Desarrollando en detalle...", error: null };
+      card.activeTab = "long"; renderDeck();
+
+      const useRag = useSources && !!activeStoreName && getActiveDocCount() > 0;
+      const longSys = [
+        "Eres un profesor experto que desarrolla respuestas completas, extensas y exhaustivas en español.",
+        "Conserva EXACTAMENTE la primera línea de veredicto de la respuesta previa (RESPUESTA:, SOLUCIÓN:, DEFINICIÓN:, CLAVE:, IDEA CLAVE:, VERDADERO, FALSO, etc.).",
+        useRag ? "Usa EXCLUSIVAMENTE la información de las fuentes en File Search para ampliar con todos los detalles, requisitos, etapas, clasificaciones, artículos, plazos y fundamentos disponibles." : "Amplía con todo el detalle conceptual, fundamentos, requisitos y ejemplos paso a paso.",
+        "Estructura en puntos claros y bien explicados para redactar una respuesta de desarrollo completa. Sin asteriscos ni tablas."
+      ].join("\n");
+
+      const prompt = `PREGUNTA:\n${card.rawPrompt || card.question}\n\nRESPUESTA BASE A EXTENDER CON TODO DETALLE:\n${card.views.original.text}`;
+      const longParts = [];
+      if (card.image?.base64) longParts.push({ inline_data: { mime_type: card.image.mimeType || "image/jpeg", data: card.image.base64 } });
+      longParts.push({ text: prompt });
+
+      try {
+        const modelId = mode === "fast" ? "gemini-3.5-flash-lite" : "gemini-4-hydrogen";
+        const { reply, cited } = await callGemini({ modelId, thinkLvl: "low", sysText: longSys, contents: [{ role: "user", parts: longParts }], useRag });
+        card.views.long = { text: reply, cited: cited.length ? cited : (card.views.original.cited || []), loading: false, error: null };
+        buzz(28);
+        pushCloudState();
+      } catch (err) {
+        card.views.long = { text: "", cited: [], loading: false, error: err.message };
       } finally {
         isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
         renderDeck();
@@ -1727,34 +1773,4 @@
         document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = "";
         useSources = true; await loadSources();
         sourceStatus.textContent = `✅ "${fileName}" lista para consultar`;
-      } catch (err) {
-        sourceStatus.textContent = "Error al guardar texto: " + err.message;
-      } finally {
-        isUploading = false; uploadFileBtn.disabled = false; uploadTextBtn.disabled = false;
-      }
-    };
-
-    document.getElementById("refreshDocsBtn").onclick = loadSources;
-    document.getElementById("syncBtn").onclick = () => {
-      const k = getKey();
-      if (!k) return;
-      location.hash = "key=" + encodeURIComponent(k);
-      alert("Listo. Guarda esta página en Marcadores de Samsung Internet en tu celular.");
-    };
-    document.getElementById("resetKeyBtn").onclick = () => {
-      if (confirm("¿Borrar la API Key de este dispositivo?")) {
-        localStorage.removeItem(KEY_STORAGE);
-        updateView();
-      }
-    };
-
-    // Auto-sincronización cada 15s mientras la pantalla esté activa
-    setInterval(() => {
-      if (document.visibilityState === "visible" && getKey()) pullCloudState(false);
-    }, 15000);
-
-    applyFont(); applyTheme(); applyBrightness(); applyVibrate();
-    applyMode(); applyFormat(); updateSourcesBtn(); syncWakeLock(); updateView();
-  </script>
-</body>
-</html>
+      } catch (err)
