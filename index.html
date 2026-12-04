@@ -5,32 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Gemini Watch</title>
   <style>
-    :root{
-      --fs:24px;--bright:1;--bg:#000;--card:#0c0f14;--card-2:#161b24;--border:#2a3140;
-      --text:#fff;--muted:#a6b0c2;--q-color:#8ab4f8;--accent:#1a73e8;--accent-soft:#13284d;
-      --accent-border:#4d90fe;--accent-text:#fff;--pro-bg:#29194a;--pro-border:#a855f7;--pro-text:#f3e8ff;
-      --fast-bg:#3b2608;--fast-border:#f59e0b;--fast-text:#fef3c7;--lock-bg:#0d3645;--lock-border:#22d3ee;--lock-text:#cffafe;
-      --ok-bg:#0c3d2c;--ok-border:#22c55e;--ok-text:#dcfce7;--err-bg:#4c1414;--err-border:#ef4444;--err-text:#fee2e2;
-      --warn-bg:#453008;--warn-border:#f59e0b;--warn-text:#fef3c7;--pill-bg:#1b202b;--pill-text:#f8fafc;
-      --label-sim:#7dd3fc;--label-dif:#fdba74;--label-gen:#93c5fd;
-    }
+    :root{--fs:24px;--bright:1;--bg:#000;--card:#0c0f14;--card-2:#161b24;--border:#2a3140;--text:#fff;--muted:#a6b0c2;--q-color:#8ab4f8;--accent:#1a73e8;--accent-soft:#13284d;--accent-border:#4d90fe;--accent-text:#fff;--pro-bg:#29194a;--pro-border:#a855f7;--pro-text:#f3e8ff;--fast-bg:#3b2608;--fast-border:#f59e0b;--fast-text:#fef3c7;--lock-bg:#0d3645;--lock-border:#22d3ee;--lock-text:#cffafe;--ok-bg:#0c3d2c;--ok-border:#22c55e;--ok-text:#dcfce7;--err-bg:#4c1414;--err-border:#ef4444;--err-text:#fee2e2;--warn-bg:#453008;--warn-border:#f59e0b;--warn-text:#fef3c7;--pill-bg:#1b202b;--pill-text:#f8fafc;--label-sim:#7dd3fc;--label-dif:#fdba74;--label-gen:#93c5fd;}
     html[data-theme="graphite"]{--bg:#0c0e13;--card:#181c25;--card-2:#232938;--border:#364054;--text:#f8fafc;--muted:#a8b4c9;--pill-bg:#242b3a;}
-    html[data-theme="amber"]{
-      --bg:#000;--card:#0f0b06;--card-2:#1b140b;--border:#3d2c16;--text:#f7d399;--muted:#c2995d;--q-color:#f8be64;
-      --accent:#b86b14;--accent-soft:#2e1c07;--accent-border:#e08a24;--accent-text:#fff3dd;--pro-bg:#2d1b0a;--pro-border:#e69c3a;--pro-text:#fde7c2;
-      --fast-bg:#261a08;--fast-border:#c98622;--fast-text:#f7d399;--lock-bg:#291e0b;--lock-border:#e0a63b;--lock-text:#fde6b8;
-      --ok-bg:#1e2d14;--ok-border:#76b54b;--ok-text:#e4f7d0;--err-bg:#3e1610;--err-border:#e0564f;--err-text:#ffd6cc;
-      --warn-bg:#382508;--warn-border:#e0a024;--warn-text:#fde6b4;--pill-bg:#1d150c;--pill-text:#f7d399;
-      --label-sim:#ecc075;--label-dif:#f2994a;--label-gen:#f7d399;
-    }
-    html[data-theme="light"]{
-      --bg:#eef2f7;--card:#fff;--card-2:#e5ecf6;--border:#bcc9dc;--text:#0f172a;--muted:#475569;--q-color:#1558b8;
-      --accent:#1a73e8;--accent-soft:#dbeafe;--accent-border:#2563eb;--accent-text:#103a8c;--pro-bg:#f3e8ff;--pro-border:#9333ea;--pro-text:#581c87;
-      --fast-bg:#fef3c7;--fast-border:#d97706;--fast-text:#78350f;--lock-bg:#cffafe;--lock-border:#0891b2;--lock-text:#164e63;
-      --ok-bg:#dcfce7;--ok-border:#16a34a;--ok-text:#14532d;--err-bg:#fee2e2;--err-border:#dc2626;--err-text:#7f1d1d;
-      --warn-bg:#fef3c7;--warn-border:#d97706;--warn-text:#78350f;--pill-bg:#dde5f0;--pill-text:#0f172a;
-      --label-sim:#0369a1;--label-dif:#c2410c;--label-gen:#1d4ed8;
-    }
+    html[data-theme="amber"]{--bg:#000;--card:#0f0b06;--card-2:#1b140b;--border:#3d2c16;--text:#f7d399;--muted:#c2995d;--q-color:#f8be64;--accent:#b86b14;--accent-soft:#2e1c07;--accent-border:#e08a24;--accent-text:#fff3dd;--pro-bg:#2d1b0a;--pro-border:#e69c3a;--pro-text:#fde7c2;--fast-bg:#261a08;--fast-border:#c98622;--fast-text:#f7d399;--lock-bg:#291e0b;--lock-border:#e0a63b;--lock-text:#fde6b8;--ok-bg:#1e2d14;--ok-border:#76b54b;--ok-text:#e4f7d0;--err-bg:#3e1610;--err-border:#e0564f;--err-text:#ffd6cc;--warn-bg:#382508;--warn-border:#e0a024;--warn-text:#fde6b4;--pill-bg:#1d150c;--pill-text:#f7d399;--label-sim:#ecc075;--label-dif:#f2994a;--label-gen:#f7d399;}
+    html[data-theme="light"]{--bg:#eef2f7;--card:#fff;--card-2:#e5ecf6;--border:#bcc9dc;--text:#0f172a;--muted:#475569;--q-color:#1558b8;--accent:#1a73e8;--accent-soft:#dbeafe;--accent-border:#2563eb;--accent-text:#103a8c;--pro-bg:#f3e8ff;--pro-border:#9333ea;--pro-text:#581c87;--fast-bg:#fef3c7;--fast-border:#d97706;--fast-text:#78350f;--lock-bg:#cffafe;--lock-border:#0891b2;--lock-text:#164e63;--ok-bg:#dcfce7;--ok-border:#16a34a;--ok-text:#14532d;--err-bg:#fee2e2;--err-border:#dc2626;--err-text:#7f1d1d;--warn-bg:#fef3c7;--warn-border:#d97706;--warn-text:#78350f;--pill-bg:#dde5f0;--pill-text:#0f172a;--label-sim:#0369a1;--label-dif:#c2410c;--label-gen:#1d4ed8;}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;}
     #dimOverlay{position:fixed;inset:0;background:#000;pointer-events:none;z-index:9999;opacity:calc(1 - var(--bright));transition:opacity .2s ease;}
@@ -61,7 +39,7 @@
     .card-top{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
     .tag{font-size:15px;font-weight:800;color:var(--text);background:var(--card-2);border:1.5px solid var(--border);border-radius:999px;padding:4px 12px;}
     .view-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:10px;}
-    .tab-btn{flex:1;max-width:92px;padding:8px 8px;font-size:17px;font-weight:800;border-radius:15px;background:var(--card-2);border:2px solid var(--border);color:var(--muted);}
+    .tab-btn{flex:1;max-width:92px;padding:8px;font-size:17px;font-weight:800;border-radius:15px;background:var(--card-2);border:2px solid var(--border);color:var(--muted);}
     .tab-btn.active{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);}
     .q{font-size:calc(var(--fs) - 3px);font-weight:700;color:var(--q-color);margin-bottom:10px;line-height:1.26;text-align:center;word-wrap:break-word;}
     .card-img-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;}
@@ -71,14 +49,12 @@
     .verdict.false{background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);}
     .verdict.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text);}
     .answer-body{font-size:var(--fs);font-weight:500;color:var(--text);line-height:1.38;word-wrap:break-word;}
-    .ans-line{margin:0 0 9px;}
-    .ans-line:last-child{margin-bottom:0;}
+    .ans-line{margin:0 0 9px;}.ans-line:last-child{margin-bottom:0;}
     .badge-v,.badge-f{display:inline-block;font-size:.85em;font-weight:900;padding:2px 8px;border-radius:9px;margin-right:6px;vertical-align:baseline;}
     .badge-v{background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok-text);}
     .badge-f{background:var(--err-bg);border:1.5px solid var(--err-border);color:var(--err-text);}
     .sec-lbl{font-weight:800;color:var(--label-gen);margin-right:4px;}
-    .sec-lbl.sim{color:var(--label-sim);}
-    .sec-lbl.dif{color:var(--label-dif);}
+    .sec-lbl.sim{color:var(--label-sim);}.sec-lbl.dif{color:var(--label-dif);}
     .pulse-wrap{padding:14px 4px;text-align:center;}
     .pulse-bar{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--card-2),var(--accent),#22c55e,var(--card-2));background-size:220% 100%;animation:shimmer 1.15s linear infinite;margin-bottom:10px;}
     @keyframes shimmer{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
@@ -159,21 +135,21 @@
       <button id="saveKeyBtn" class="big-btn" type="button">Guardar clave</button>
     </div>
 
-    <div id="chatView" class="hidden">
+    <div id="chatView">
       <div class="top-status-wrap">
-        <button id="topStatusBtn" class="top-status" type="button" title="Ir a escribir">
+        <button id="topStatusBtn" class="top-status" type="button">
           <span id="statusDot" class="dot warn"></span>
           <span id="topStatusText">📚 0 · ⚡ · 🎯</span>
         </button>
-        <button id="syncNowBtn" class="sync-now-btn" type="button" title="Sincronizar Celular y Reloj">🔄</button>
+        <button id="syncNowBtn" class="sync-now-btn" type="button" title="Sincronizar">🔄</button>
       </div>
 
       <section id="deckSection">
         <div id="emptyHint" class="hint">✏ Escribe o usa 📷 / 🖼<br>🔄 Sincroniza Celular ↔ Reloj</div>
         <div id="pagerBar" class="pager hidden">
-          <button id="prevCardBtn" class="nav-btn" type="button" aria-label="Anterior">◀</button>
+          <button id="prevCardBtn" class="nav-btn" type="button">◀</button>
           <button id="counterBtn" class="counter-btn" type="button">1 / 1 ▾</button>
-          <button id="nextCardBtn" class="nav-btn" type="button" aria-label="Siguiente">▶</button>
+          <button id="nextCardBtn" class="nav-btn" type="button">▶</button>
         </div>
         <div id="indexDrawer" class="index-drawer hidden"></div>
         <div id="activeCard" class="card hidden"></div>
@@ -187,16 +163,16 @@
             <img id="imgThumb" class="img-thumb" alt="Foto">
             <span id="imgLabel" class="img-name">Foto lista</span>
           </div>
-          <button id="sendToWatchOnlyBtn" class="pill" type="button" style="min-height:38px;padding:6px 10px;font-size:14px;" title="Subir foto para verla en el reloj">📲 Al reloj</button>
-          <button id="clearImgBtn" class="img-del-btn" type="button" aria-label="Quitar foto">✕</button>
+          <button id="sendToWatchOnlyBtn" class="pill" type="button" style="min-height:38px;padding:6px 10px;font-size:14px;">📲 Al reloj</button>
+          <button id="clearImgBtn" class="img-del-btn" type="button">✕</button>
         </div>
 
         <input id="camPromptInput" type="file" accept="image/*" capture="environment" class="hidden">
         <input id="galPromptInput" type="file" accept="image/*" class="hidden">
 
         <div class="send-row">
-          <button id="camPromptBtn" class="cam-btn" type="button" title="Cámara directa">📷</button>
-          <button id="galPromptBtn" class="cam-btn" type="button" title="Fotos Celular ↔ Reloj">
+          <button id="camPromptBtn" class="cam-btn" type="button">📷</button>
+          <button id="galPromptBtn" class="cam-btn" type="button">
             🖼<span id="cloudPhotoBadge" class="cam-badge hidden">0</span>
           </button>
           <button id="sendBtn" class="big-btn" type="button">➤ Enviar</button>
@@ -212,7 +188,7 @@
           <div id="cloudPhotoGrid" class="photo-grid"></div>
         </div>
 
-        <div id="mainRail" class="h-rail" aria-label="Controles rápidos">
+        <div id="mainRail" class="h-rail">
           <button id="sourcesBtn" class="icon-tile rail-item" type="button"><span>📚</span><span id="srcNum" class="tile-num">0</span></button>
           <button id="modeBtn" class="icon-tile mod-fast rail-item" type="button">⚡</button>
           <button id="formatBtn" class="icon-tile fmt-auto rail-item" type="button">🎯</button>
@@ -248,7 +224,7 @@
         <div class="panel">
           <h3>🔄 Sincronización Celular ↔ Reloj</h3>
           <div class="small-note">
-            Las preguntas, respuestas (incluyendo ✂ Corto, ➕ Largo y 🧠 Pro) y fotos del celular aparecen solas en el reloj.<br>
+            Preguntas, respuestas (📄, ✂ Corto, ➕ Largo, 🧠 Pro) y fotos del celular aparecen solas en el reloj.<br>
             • Toca <strong>🖼</strong> en el reloj para ver y usar las fotos del celular.<br>
             • Toca <strong>🔄</strong> arriba para sincronizar al instante.
           </div>
@@ -292,6 +268,7 @@
   <button id="fabBtn" type="button">↓ ✏</button>
 
   <script>
+    const $ = (id) => document.getElementById(id);
     const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
     const UPLOAD_BASE = "https://generativelanguage.googleapis.com/upload/v1beta";
     const STORE_DISPLAY = "WatchGeminiSources";
@@ -348,60 +325,6 @@
     let vibrateOn = localStorage.getItem(VIB_STORAGE) !== "0";
     let activeStoreName = null, activeDocs = [];
 
-    const setupView = document.getElementById("setupView");
-    const chatView = document.getElementById("chatView");
-    const topStatusBtn = document.getElementById("topStatusBtn");
-    const syncNowBtn = document.getElementById("syncNowBtn");
-    const statusDot = document.getElementById("statusDot");
-    const topStatusText = document.getElementById("topStatusText");
-    const deckSection = document.getElementById("deckSection");
-    const emptyHint = document.getElementById("emptyHint");
-    const pagerBar = document.getElementById("pagerBar");
-    const prevCardBtn = document.getElementById("prevCardBtn");
-    const nextCardBtn = document.getElementById("nextCardBtn");
-    const counterBtn = document.getElementById("counterBtn");
-    const indexDrawer = document.getElementById("indexDrawer");
-    const activeCardEl = document.getElementById("activeCard");
-    const composerSec = document.getElementById("composerSection");
-    const promptInput = document.getElementById("promptInput");
-    const imgPreviewBox = document.getElementById("imgPreviewBox");
-    const imgThumb = document.getElementById("imgThumb");
-    const imgLabel = document.getElementById("imgLabel");
-    const sendToWatchOnlyBtn = document.getElementById("sendToWatchOnlyBtn");
-    const clearImgBtn = document.getElementById("clearImgBtn");
-    const camPromptInput = document.getElementById("camPromptInput");
-    const galPromptInput = document.getElementById("galPromptInput");
-    const camPromptBtn = document.getElementById("camPromptBtn");
-    const galPromptBtn = document.getElementById("galPromptBtn");
-    const cloudPhotoBadge = document.getElementById("cloudPhotoBadge");
-    const photoDrawer = document.getElementById("photoDrawer");
-    const pickLocalPhotoBtn = document.getElementById("pickLocalPhotoBtn");
-    const takeCloudPhotoBtn = document.getElementById("takeCloudPhotoBtn");
-    const photoViewer = document.getElementById("photoViewer");
-    const cloudPhotoGrid = document.getElementById("cloudPhotoGrid");
-    const sendBtn = document.getElementById("sendBtn");
-    const sourcesBtn = document.getElementById("sourcesBtn");
-    const srcNum = document.getElementById("srcNum");
-    const modeBtn = document.getElementById("modeBtn");
-    const formatBtn = document.getElementById("formatBtn");
-    const displayBtn = document.getElementById("displayBtn");
-    const clearBtn = document.getElementById("clearBtn");
-    const formatDrawer = document.getElementById("formatDrawer");
-    const formatRail = document.getElementById("formatRail");
-    const displayDrawer = document.getElementById("displayDrawer");
-    const themeRail = document.getElementById("themeRail");
-    const brightRow = document.getElementById("brightRow");
-    const fontReadout = document.getElementById("fontReadout");
-    const wakeBtn = document.getElementById("wakeBtn");
-    const vibBtn = document.getElementById("vibBtn");
-    const sourceStatus = document.getElementById("sourceStatus");
-    const docList = document.getElementById("docList");
-    const camSourceInput = document.getElementById("camSourceInput");
-    const camSourceBtn = document.getElementById("camSourceBtn");
-    const uploadFileBtn = document.getElementById("uploadFileBtn");
-    const uploadTextBtn = document.getElementById("uploadTextBtn");
-    const fabBtn = document.getElementById("fabBtn");
-
     if (location.hash.startsWith("#key=")) {
       const k = decodeURIComponent(location.hash.slice(5)).trim();
       if (k) {
@@ -422,7 +345,7 @@
         reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error("Formato de imagen no soportado."));
+          img.onerror = () => reject(new Error("Imagen no soportada."));
           img.onload = () => {
             let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
             if (w > maxDim || h > maxDim) {
@@ -432,15 +355,12 @@
             const c = document.createElement("canvas");
             c.width = w; c.height = h;
             const ctx = c.getContext("2d");
-            ctx.fillStyle = "#fff";
-            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
             const dataUrl = c.toDataURL("image/jpeg", quality);
             resolve({
               id: "img_" + Date.now() + "_" + Math.random().toString(16).slice(2, 6),
-              base64: dataUrl.split(",")[1],
-              mimeType: "image/jpeg",
-              dataUrl,
+              base64: dataUrl.split(",")[1], mimeType: "image/jpeg", dataUrl,
               name: file.name || ("foto_" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ".jpg"),
               createdAt: Date.now()
             });
@@ -465,8 +385,7 @@
           const c = document.createElement("canvas");
           c.width = w; c.height = h;
           const ctx = c.getContext("2d");
-          ctx.fillStyle = "#fff";
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
           const outUrl = c.toDataURL("image/jpeg", quality);
           resolve({ dataUrl: outUrl, base64: outUrl.split(",")[1], mimeType: "image/jpeg" });
@@ -491,8 +410,7 @@
         if (!raw) return;
         const data = JSON.parse(raw);
         if (Array.isArray(data.cards) && data.cards.length) {
-          cards = data.cards;
-          currentCardIdx = cards.length - 1;
+          cards = data.cards; currentCardIdx = cards.length - 1;
         }
         if (Array.isArray(data.sharedPhotos)) sharedPhotos = data.sharedPhotos;
         lastCloudSyncStamp = data.updatedAt || 0;
@@ -503,7 +421,7 @@
       const apiKey = getKey();
       if (!apiKey) return;
       try {
-        syncNowBtn.classList.add("spinning");
+        $("syncNowBtn").classList.add("spinning");
         const compactCards = [];
         for (const c of cards.slice(-6)) {
           if (c.views?.original?.loading) continue;
@@ -533,8 +451,7 @@
         const jsonBytes = new TextEncoder().encode(JSON.stringify({ ts: stamp, cards: compactCards, photos: compactPhotos }));
         const cs = new CompressionStream("deflate-raw");
         const writer = cs.writable.getWriter();
-        writer.write(jsonBytes);
-        writer.close();
+        writer.write(jsonBytes); writer.close();
         const compBuf = new Uint8Array(await new Response(cs.readable).arrayBuffer());
         let binStr = "";
         for (let i = 0; i < compBuf.length; i++) binStr += String.fromCharCode(compBuf[i]);
@@ -557,9 +474,7 @@
             `--${boundary}\r\nContent-Type: text/plain\r\n\r\ns\r\n--${boundary}--`
           ]);
           await apiJson(`${UPLOAD_BASE}/files?uploadType=multipart&key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
-            body
+            method: "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body
           });
         };
 
@@ -567,14 +482,13 @@
         for (let i = 0; i < indices.length; i += 4) {
           await Promise.all(indices.slice(i, i + 4).map(uploadChunk));
         }
-
         oldSyncFiles.forEach(f => {
           fetch(`${API_BASE}/${f.name}?key=${encodeURIComponent(apiKey)}`, { method: "DELETE" }).catch(() => {});
         });
       } catch (err) {
         console.warn("Sync push:", err);
       } finally {
-        syncNowBtn.classList.remove("spinning");
+        $("syncNowBtn").classList.remove("spinning");
       }
     }
 
@@ -582,7 +496,7 @@
       const apiKey = getKey();
       if (!apiKey || isSyncing || isLoading) return;
       isSyncing = true;
-      if (manual) syncNowBtn.classList.add("spinning");
+      if (manual) $("syncNowBtn").classList.add("spinning");
       try {
         const listRes = await apiJson(`${API_BASE}/files?pageSize=100&key=${encodeURIComponent(apiKey)}`);
         const syncFiles = (listRes.files || []).filter(f => (f.displayName || "").startsWith(SYNC_PREFIX));
@@ -653,18 +567,18 @@
         console.warn("Sync pull:", err);
       } finally {
         isSyncing = false;
-        if (manual) syncNowBtn.classList.remove("spinning");
+        if (manual) $("syncNowBtn").classList.remove("spinning");
       }
     }
 
     function renderCloudPhotoGallery() {
       const count = sharedPhotos.length;
-      cloudPhotoBadge.textContent = String(count);
-      cloudPhotoBadge.classList.toggle("hidden", count === 0);
-      cloudPhotoGrid.innerHTML = "";
+      $("cloudPhotoBadge").textContent = String(count);
+      $("cloudPhotoBadge").classList.toggle("hidden", count === 0);
+      $("cloudPhotoGrid").innerHTML = "";
       if (count === 0) {
-        photoViewer.classList.add("hidden");
-        cloudPhotoGrid.innerHTML = `<div class="small-note" style="grid-column:1/-1;text-align:center;">Sin fotos sincronizadas. Toma o sube una foto en el celular y aparecerá aquí en el reloj.</div>`;
+        $("photoViewer").classList.add("hidden");
+        $("cloudPhotoGrid").innerHTML = `<div class="small-note" style="grid-column:1/-1;text-align:center;">Sin fotos sincronizadas. Toma o sube una foto en el celular y aparecerá aquí en el reloj.</div>`;
         return;
       }
       [...sharedPhotos].reverse().forEach((ph) => {
@@ -681,14 +595,15 @@
           showPhotoInViewer(ph);
           renderCloudPhotoGallery();
         };
-        cloudPhotoGrid.appendChild(item);
+        $("cloudPhotoGrid").appendChild(item);
       });
     }
 
     function showPhotoInViewer(ph) {
-      if (!ph) { photoViewer.classList.add("hidden"); return; }
-      photoViewer.classList.remove("hidden");
-      photoViewer.innerHTML = "";
+      const pv = $("photoViewer");
+      if (!ph) { pv.classList.add("hidden"); return; }
+      pv.classList.remove("hidden");
+      pv.innerHTML = "";
       const im = document.createElement("img");
       im.src = ph.dataUrl; im.alt = ph.name || "Foto";
       const row = document.createElement("div");
@@ -701,8 +616,8 @@
       useBtn.onclick = () => {
         pendingImage = ph;
         updatePendingImageUI();
-        photoDrawer.classList.add("hidden");
-        galPromptBtn.classList.add("has-img");
+        $("photoDrawer").classList.add("hidden");
+        $("galPromptBtn").classList.add("has-img");
         buzz(22);
       };
 
@@ -712,54 +627,54 @@
       delBtn.onclick = async () => {
         sharedPhotos = sharedPhotos.filter(x => x.id !== ph.id);
         selectedCloudPhotoId = null;
-        photoViewer.classList.add("hidden");
+        pv.classList.add("hidden");
         renderCloudPhotoGallery();
         await pushCloudState();
       };
 
       row.appendChild(useBtn); row.appendChild(delBtn);
-      photoViewer.appendChild(im); photoViewer.appendChild(row);
+      pv.appendChild(im); pv.appendChild(row);
     }
 
     function updatePendingImageUI() {
       if (pendingImage) {
-        imgThumb.src = pendingImage.dataUrl;
-        imgLabel.textContent = "📷 " + (pendingImage.name || "Foto lista");
-        imgPreviewBox.classList.remove("hidden");
+        $("imgThumb").src = pendingImage.dataUrl;
+        $("imgLabel").textContent = "📷 " + (pendingImage.name || "Foto lista");
+        $("imgPreviewBox").classList.remove("hidden");
       } else {
-        imgThumb.removeAttribute("src");
-        imgPreviewBox.classList.add("hidden");
-        camPromptBtn.classList.remove("has-img");
-        galPromptBtn.classList.remove("has-img");
+        $("imgThumb").removeAttribute("src");
+        $("imgPreviewBox").classList.add("hidden");
+        $("camPromptBtn").classList.remove("has-img");
+        $("galPromptBtn").classList.remove("has-img");
       }
     }
 
     async function handlePromptImageSelect(file, sourceType) {
       if (!file) return;
       try {
-        sendBtn.disabled = true; sendBtn.textContent = "⏳ Foto...";
+        $("sendBtn").disabled = true; $("sendBtn").textContent = "⏳ Foto...";
         const imgObj = await compressImageFile(file);
         pendingImage = imgObj;
         sharedPhotos.push(imgObj);
         if (sharedPhotos.length > 8) sharedPhotos = sharedPhotos.slice(-8);
         renderCloudPhotoGallery();
-        camPromptBtn.classList.toggle("has-img", sourceType === "cam");
-        galPromptBtn.classList.toggle("has-img", sourceType === "gal");
+        $("camPromptBtn").classList.toggle("has-img", sourceType === "cam");
+        $("galPromptBtn").classList.toggle("has-img", sourceType === "gal");
         updatePendingImageUI();
-        photoDrawer.classList.add("hidden");
+        $("photoDrawer").classList.add("hidden");
         buzz(20);
         pushCloudState();
       } catch (err) {
         alert("Error con la foto: " + err.message);
       } finally {
-        sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        $("sendBtn").disabled = false; $("sendBtn").textContent = "➤ Enviar";
       }
     }
 
     function applyFont() {
       fontSize = Math.max(18, Math.min(34, fontSize));
       document.documentElement.style.setProperty("--fs", fontSize + "px");
-      fontReadout.textContent = String(fontSize);
+      $("fontReadout").textContent = String(fontSize);
       localStorage.setItem(SIZE_STORAGE, String(fontSize));
     }
     function applyTheme() {
@@ -775,10 +690,10 @@
       renderBrightRow();
     }
     async function syncWakeLock() {
-      wakeBtn.classList.toggle("on", wakeOn);
+      $("wakeBtn").classList.toggle("on", wakeOn);
       localStorage.setItem(WAKE_STORAGE, wakeOn ? "1" : "0");
-      if (!("wakeLock" in navigator)) { wakeBtn.textContent = wakeOn ? "🔆 N/D" : "🔆 Fija"; return; }
-      wakeBtn.textContent = wakeOn ? "🔆 Fija ON" : "🔆 Fija";
+      if (!("wakeLock" in navigator)) { $("wakeBtn").textContent = wakeOn ? "🔆 N/D" : "🔆 Fija"; return; }
+      $("wakeBtn").textContent = wakeOn ? "🔆 Fija ON" : "🔆 Fija";
       try {
         if (wakeOn && !wakeLockSentinel && document.visibilityState === "visible") {
           wakeLockSentinel = await navigator.wakeLock.request("screen");
@@ -795,24 +710,24 @@
       }
     });
     function applyVibrate() {
-      vibBtn.textContent = vibrateOn ? "📳 ON" : "📳 OFF";
-      vibBtn.classList.toggle("on", vibrateOn);
+      $("vibBtn").textContent = vibrateOn ? "📳 ON" : "📳 OFF";
+      $("vibBtn").classList.toggle("on", vibrateOn);
       localStorage.setItem(VIB_STORAGE, vibrateOn ? "1" : "0");
     }
     function applyMode() {
       const isFast = mode === "fast";
-      modeBtn.textContent = isFast ? "⚡" : "🧠";
-      modeBtn.classList.toggle("mod-fast", isFast);
-      modeBtn.classList.toggle("mod-pro", !isFast);
+      $("modeBtn").textContent = isFast ? "⚡" : "🧠";
+      $("modeBtn").classList.toggle("mod-fast", isFast);
+      $("modeBtn").classList.toggle("mod-pro", !isFast);
       localStorage.setItem(MODE_STORAGE, mode);
       updateTopStatus();
     }
     function applyFormat() {
       const f = FORMATS.find(x => x.id === formatMode) || FORMATS[0];
       formatMode = f.id;
-      formatBtn.textContent = f.icon;
-      formatBtn.classList.toggle("fmt-auto", formatMode === "auto");
-      formatBtn.classList.toggle("fmt-lock", formatMode !== "auto");
+      $("formatBtn").textContent = f.icon;
+      $("formatBtn").classList.toggle("fmt-auto", formatMode === "auto");
+      $("formatBtn").classList.toggle("fmt-lock", formatMode !== "auto");
       localStorage.setItem(FORMAT_STORAGE, formatMode);
       renderFormatRail();
       updateTopStatus();
@@ -821,48 +736,46 @@
       return activeDocs.filter(d => !d.state || d.state === "STATE_ACTIVE").length;
     }
     function updateSourcesBtn() {
-      const count = getActiveDocCount();
-      const active = useSources && count > 0;
-      srcNum.textContent = String(count);
-      sourcesBtn.classList.toggle("src-on", active);
-      sourcesBtn.classList.toggle("src-empty", count === 0);
+      const count = getActiveDocCount(), active = useSources && count > 0;
+      $("srcNum").textContent = String(count);
+      $("sourcesBtn").classList.toggle("src-on", active);
+      $("sourcesBtn").classList.toggle("src-empty", count === 0);
       localStorage.setItem(RAG_STORAGE, useSources ? "1" : "0");
       updateTopStatus();
     }
     function updateTopStatus() {
-      const count = getActiveDocCount();
-      const active = useSources && count > 0;
+      const count = getActiveDocCount(), active = useSources && count > 0;
       const fmt = FORMATS.find(x => x.id === formatMode) || FORMATS[0];
       const modIcon = mode === "fast" ? "⚡" : "🧠";
-      statusDot.classList.remove("ok", "warn");
-      if (active) statusDot.classList.add("ok");
-      else if (count === 0) statusDot.classList.add("warn");
-      topStatusText.textContent = `📚 ${count} · ${modIcon} · ${fmt.icon}`;
+      $("statusDot").classList.remove("ok", "warn");
+      if (active) $("statusDot").classList.add("ok");
+      else if (count === 0) $("statusDot").classList.add("warn");
+      $("topStatusText").textContent = `📚 ${count} · ${modIcon} · ${fmt.icon}`;
     }
     function renderFormatRail() {
-      formatRail.innerHTML = "";
+      $("formatRail").innerHTML = "";
       FORMATS.forEach(f => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pill rail-item" + (f.id === formatMode ? " accent" : "");
         b.textContent = f.label;
-        b.onclick = () => { formatMode = f.id; applyFormat(); formatDrawer.classList.add("hidden"); };
-        formatRail.appendChild(b);
+        b.onclick = () => { formatMode = f.id; applyFormat(); $("formatDrawer").classList.add("hidden"); };
+        $("formatRail").appendChild(b);
       });
     }
     function renderThemeRail() {
-      themeRail.innerHTML = "";
+      $("themeRail").innerHTML = "";
       THEMES.forEach(t => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pill rail-item" + (t.id === themeMode ? " accent" : "");
         b.textContent = t.label;
         b.onclick = () => { themeMode = t.id; applyTheme(); };
-        themeRail.appendChild(b);
+        $("themeRail").appendChild(b);
       });
     }
     function renderBrightRow() {
-      brightRow.innerHTML = "";
+      $("brightRow").innerHTML = "";
       BRIGHT_STEPS.forEach(step => {
         const b = document.createElement("button");
         b.type = "button";
@@ -870,7 +783,7 @@
         b.style.minHeight = "44px"; b.style.padding = "8px 13px"; b.style.fontSize = "16.5px";
         b.textContent = step.label;
         b.onclick = () => { brightPct = step.pct; applyBrightness(); };
-        brightRow.appendChild(b);
+        $("brightRow").appendChild(b);
       });
     }
 
@@ -921,27 +834,16 @@
       base.push("DETECTOR DE TRAMPAS: Verifica siempre si pide la CORRECTA o la INCORRECTA/EXCEPTO/NO corresponde, y palabras como siempre, nunca, solo o 'ninguna de las anteriores'.");
 
       if (hasImage && qType === "general") {
-        base.push(
-          "LECTURA DE FOTO: Si la imagen tiene alternativas (A,B,C,D) o combinadas (1,2,3,4), inicia con 'RESPUESTA: [Letra] ([opción])' y debajo evalúa '1) V - ...' o el descarte. Si es V/F, inicia con 'VERDADERO', 'FALSO' o 'RESPUESTA: 1-V, 2-F...' justificando falsas. Si es caso, inicia con 'SOLUCIÓN: ...'."
-        );
+        base.push("LECTURA DE FOTO: Si tiene alternativas (A,B,C,D) o combinadas (1,2,3,4), inicia con 'RESPUESTA: [Letra] ([opción])' y debajo evalúa '1) V - ...' o el descarte. Si es V/F, inicia con 'VERDADERO', 'FALSO' o 'RESPUESTA: 1-V, 2-F...' justificando falsas. Si es caso, inicia con 'SOLUCIÓN: ...'.");
       }
-      if (qType === "combo") {
-        base.push("FORMATO COMBINADAS: 1) Evalúa cada enunciado (1,2,3,4 o I,II,III) como V o F. 2) Primera línea OBLIGATORIA: RESPUESTA: [Letra] ([combinación]). 3) Debajo: '1) V - motivo' o '2) F - motivo'.");
-      } else if (qType === "alt") {
-        base.push("FORMATO ALTERNATIVAS: Primera línea OBLIGATORIA: RESPUESTA: [Letra] - [opción]. Debajo explica en 1-2 frases por qué es correcta y descarta brevemente las demás.");
-      } else if (qType === "vf") {
-        base.push("FORMATO V/F: Si es una: primera línea VERDADERO o FALSO (justificando falsas). Si son varias: primera línea RESPUESTA: [1-V, 2-F...] y debajo '1) V - ...', '2) F - ...'.");
-      } else if (qType === "def") {
-        base.push("FORMATO DEFINICIÓN: 1) Primera línea OBLIGATORIA: DEFINICIÓN: [concepto en 1 frase]. 2) Elementos clave: 2-3 puntos. 3) Dato/Ejemplo: 1 línea.");
-      } else if (qType === "comp") {
-        base.push("FORMATO COMPARATIVA: 1) Primera línea OBLIGATORIA: CLAVE: [diferencia central en 1 frase]. 2) Similitudes: 2 puntos. 3) Diferencias: '- Criterio: A ... / B ...'. Sin tablas.");
-      } else if (qType === "caso") {
-        base.push("FORMATO CASO: 1) Primera línea OBLIGATORIA: SOLUCIÓN: [conclusión en 1 frase]. 2) Conflicto: 1 línea. 3) Fundamento: 1-2 líneas. 4) Aplicación: puntos cortos.");
-      } else if (qType === "desarrollo") {
-        base.push("FORMATO DESARROLLO: 1) Primera línea OBLIGATORIA: IDEA CLAVE: [tesis en 1 frase]. 2) 3-4 puntos numerados. 3) Cierre: 1 frase.");
-      } else {
-        base.push("Responde directo al grano en puntos cortos. Si hay conclusión puntual, inicia la primera línea con 'RESPUESTA: '.");
-      }
+      if (qType === "combo") base.push("FORMATO COMBINADAS: 1) Evalúa cada enunciado (1,2,3,4 o I,II,III) como V o F. 2) Primera línea OBLIGATORIA: RESPUESTA: [Letra] ([combinación]). 3) Debajo: '1) V - motivo' o '2) F - motivo'.");
+      else if (qType === "alt") base.push("FORMATO ALTERNATIVAS: Primera línea OBLIGATORIA: RESPUESTA: [Letra] - [opción]. Debajo explica en 1-2 frases por qué es correcta y descarta brevemente las demás.");
+      else if (qType === "vf") base.push("FORMATO V/F: Si es una: primera línea VERDADERO o FALSO (justificando falsas). Si son varias: primera línea RESPUESTA: [1-V, 2-F...] y debajo '1) V - ...', '2) F - ...'.");
+      else if (qType === "def") base.push("FORMATO DEFINICIÓN: 1) Primera línea OBLIGATORIA: DEFINICIÓN: [concepto en 1 frase]. 2) Elementos clave: 2-3 puntos. 3) Dato/Ejemplo: 1 línea.");
+      else if (qType === "comp") base.push("FORMATO COMPARATIVA: 1) Primera línea OBLIGATORIA: CLAVE: [diferencia central en 1 frase]. 2) Similitudes: 2 puntos. 3) Diferencias: '- Criterio: A ... / B ...'. Sin tablas.");
+      else if (qType === "caso") base.push("FORMATO CASO: 1) Primera línea OBLIGATORIA: SOLUCIÓN: [conclusión en 1 frase]. 2) Conflicto: 1 línea. 3) Fundamento: 1-2 líneas. 4) Aplicación: puntos cortos.");
+      else if (qType === "desarrollo") base.push("FORMATO DESARROLLO: 1) Primera línea OBLIGATORIA: IDEA CLAVE: [tesis en 1 frase]. 2) 3-4 puntos numerados. 3) Cierre: 1 frase.");
+      else base.push("Responde directo al grano en puntos cortos. Si hay conclusión puntual, inicia la primera línea con 'RESPUESTA: '.");
       return base.join("\n");
     }
 
@@ -962,8 +864,7 @@
         badge.textContent = (vfMatch[1].trim() + " " + vfMatch[2]).trim();
         p.appendChild(badge);
         if (vfMatch[3]) p.appendChild(document.createTextNode(vfMatch[3]));
-        parent.appendChild(p);
-        return;
+        parent.appendChild(p); return;
       }
       const secMatch = line.match(/^(Similitudes|Diferencias|Elementos clave|Dato\/Ejemplo|Ejemplo|Conflicto|Fundamento|Aplicaci[oó]n|Cierre|Descartes?)\s*:\s*(.*)$/i);
       if (secMatch) {
@@ -973,8 +874,7 @@
         lbl.textContent = secMatch[1] + ":";
         p.appendChild(lbl);
         if (secMatch[2]) p.appendChild(document.createTextNode(" " + secMatch[2]));
-        parent.appendChild(p);
-        return;
+        parent.appendChild(p); return;
       }
       p.textContent = line;
       parent.appendChild(p);
@@ -1010,9 +910,9 @@
     }
 
     function renderIndexDrawer() {
-      if (!indexOpen || cards.length === 0) { indexDrawer.classList.add("hidden"); return; }
-      indexDrawer.classList.remove("hidden");
-      indexDrawer.innerHTML = "";
+      const dr = $("indexDrawer");
+      if (!indexOpen || cards.length === 0) { dr.classList.add("hidden"); return; }
+      dr.classList.remove("hidden"); dr.innerHTML = "";
       cards.forEach((c, idx) => {
         const item = document.createElement("button");
         item.type = "button";
@@ -1024,42 +924,42 @@
         sub.textContent = activeView?.loading ? "⏳..." : extractVerdictPreview(activeView?.text || activeView?.error || "");
         item.appendChild(sub);
         item.onclick = () => { indexOpen = false; goToCard(idx, idx > currentCardIdx ? "left" : "right"); };
-        indexDrawer.appendChild(item);
+        dr.appendChild(item);
       });
     }
 
     function renderDeck(animDir = null) {
+      const ac = $("activeCard");
       if (cards.length === 0 || currentCardIdx < 0) {
-        emptyHint.classList.remove("hidden");
-        pagerBar.classList.add("hidden");
-        indexDrawer.classList.add("hidden");
-        activeCardEl.classList.add("hidden");
+        $("emptyHint").classList.remove("hidden");
+        $("pagerBar").classList.add("hidden");
+        $("indexDrawer").classList.add("hidden");
+        ac.classList.add("hidden");
         return;
       }
-      emptyHint.classList.add("hidden");
-      pagerBar.classList.remove("hidden");
-      activeCardEl.classList.remove("hidden");
+      $("emptyHint").classList.add("hidden");
+      $("pagerBar").classList.remove("hidden");
+      ac.classList.remove("hidden");
 
       const card = cards[currentCardIdx];
-      prevCardBtn.disabled = currentCardIdx <= 0;
-      nextCardBtn.disabled = currentCardIdx >= cards.length - 1;
-      counterBtn.textContent = `${currentCardIdx + 1}/${cards.length} ${indexOpen ? "▴" : "▾"}`;
+      $("prevCardBtn").disabled = currentCardIdx <= 0;
+      $("nextCardBtn").disabled = currentCardIdx >= cards.length - 1;
+      $("counterBtn").textContent = `${currentCardIdx + 1}/${cards.length} ${indexOpen ? "▴" : "▾"}`;
       renderIndexDrawer();
 
-      activeCardEl.classList.remove("anim-left", "anim-right");
+      ac.classList.remove("anim-left", "anim-right");
       if (animDir === "left" || animDir === "right") {
-        void activeCardEl.offsetWidth;
-        activeCardEl.classList.add(animDir === "left" ? "anim-left" : "anim-right");
+        void ac.offsetWidth;
+        ac.classList.add(animDir === "left" ? "anim-left" : "anim-right");
       }
-      activeCardEl.innerHTML = "";
+      ac.innerHTML = "";
 
       const top = document.createElement("div");
       top.className = "card-top";
       const tag = document.createElement("span");
       tag.className = "tag";
       tag.textContent = `${card.image ? "📷 " : ""}${TYPE_BADGES[card.qType] || "💬"} · ${card.modelMode === "fast" ? "⚡" : "🧠"}`;
-      top.appendChild(tag);
-      activeCardEl.appendChild(top);
+      top.appendChild(tag); ac.appendChild(top);
 
       if (card.views.short || card.views.long || card.views.audit) {
         const tabs = document.createElement("div");
@@ -1077,43 +977,38 @@
           tb.onclick = () => { card.activeTab = d.key; renderDeck(); };
           tabs.appendChild(tb);
         });
-        activeCardEl.appendChild(tabs);
+        ac.appendChild(tabs);
       }
 
       if (card.image?.dataUrl) {
         const iw = document.createElement("div");
         iw.className = "card-img-wrap";
         const im = document.createElement("img");
-        im.className = "card-img";
-        im.src = card.image.dataUrl;
-        im.alt = "Foto enviada";
+        im.className = "card-img"; im.src = card.image.dataUrl; im.alt = "Foto";
         im.onclick = () => im.classList.toggle("expanded");
-        iw.appendChild(im);
-        activeCardEl.appendChild(iw);
+        iw.appendChild(im); ac.appendChild(iw);
       }
 
       const qEl = document.createElement("div");
       qEl.className = "q"; qEl.textContent = card.question;
-      activeCardEl.appendChild(qEl);
+      ac.appendChild(qEl);
 
       const view = card.views[card.activeTab] || card.views.original;
       if (view.loading) {
         const pw = document.createElement("div");
         pw.className = "pulse-wrap";
         pw.innerHTML = `<div class="pulse-bar"></div><div class="pulse-txt">${view.loadingText || "Buscando..."}</div>`;
-        activeCardEl.appendChild(pw);
+        ac.appendChild(pw);
       } else if (view.error) {
         const errEl = document.createElement("div");
-        errEl.className = "answer-body err";
-        errEl.textContent = "Error: " + view.error;
-        activeCardEl.appendChild(errEl);
+        errEl.className = "answer-body err"; errEl.textContent = "Error: " + view.error;
+        ac.appendChild(errEl);
       } else {
-        renderStructuredReply(activeCardEl, view.text);
+        renderStructuredReply(ac, view.text);
         if (view.cited && view.cited.length) {
           const srcEl = document.createElement("div");
-          srcEl.className = "src";
-          srcEl.textContent = "📚 " + view.cited.join(", ");
-          activeCardEl.appendChild(srcEl);
+          srcEl.className = "src"; srcEl.textContent = "📚 " + view.cited.join(", ");
+          ac.appendChild(srcEl);
         }
       }
 
@@ -1142,18 +1037,17 @@
           else runExtendOnCard(card);
         };
         actions.appendChild(auditBtn); actions.appendChild(shortBtn); actions.appendChild(longBtn);
-        activeCardEl.appendChild(actions);
+        ac.appendChild(actions);
       }
     }
 
     function goToCard(idx, animDir) {
       if (idx < 0 || idx >= cards.length) return;
-      currentCardIdx = idx;
-      renderDeck(animDir);
+      currentCardIdx = idx; renderDeck(animDir);
     }
 
     let touchStartX = 0, touchStartY = 0, swipeAllowed = false;
-    activeCardEl.addEventListener("touchstart", (e) => {
+    $("activeCard").addEventListener("touchstart", (e) => {
       if (cards.length < 2 || e.touches.length !== 1) { swipeAllowed = false; return; }
       if (e.target.closest(".h-rail") || e.target.closest("button")) { swipeAllowed = false; return; }
       const t = e.touches[0];
@@ -1161,7 +1055,7 @@
       touchStartX = t.clientX; touchStartY = t.clientY; swipeAllowed = true;
     }, { passive: true });
 
-    activeCardEl.addEventListener("touchend", (e) => {
+    $("activeCard").addEventListener("touchend", (e) => {
       if (!swipeAllowed || !e.changedTouches.length) return;
       swipeAllowed = false;
       const t = e.changedTouches[0];
@@ -1220,8 +1114,7 @@
           else if (ch.childNodes && ch.childNodes.length) walk(ch);
         }
       }
-      walk(pNode);
-      return out.trim();
+      walk(pNode); return out.trim();
     }
 
     function parseDocxXml(xmlStr) {
@@ -1262,8 +1155,7 @@
           } else if (ch.childNodes && ch.childNodes.length) walkContainer(ch);
         }
       }
-      walkContainer(body);
-      return lines.join("\n\n");
+      walkContainer(body); return lines.join("\n\n");
     }
 
     async function extractOfficeToMarkdown(file, ext) {
@@ -1360,7 +1252,7 @@
     async function loadSources() {
       const apiKey = getKey();
       if (!apiKey) return;
-      sourceStatus.textContent = "Sincronizando fuentes...";
+      $("sourceStatus").textContent = "Sincronizando fuentes...";
       try {
         const storesData = await apiJson(`${API_BASE}/fileSearchStores?pageSize=20&key=${encodeURIComponent(apiKey)}`);
         const stores = storesData.fileSearchStores || [];
@@ -1368,7 +1260,7 @@
         activeStoreName = found ? found.name : null;
         if (!activeStoreName) {
           activeDocs = []; renderDocs();
-          sourceStatus.textContent = "Sin fuentes aún.";
+          $("sourceStatus").textContent = "Sin fuentes aún.";
           updateSourcesBtn(); return;
         }
         let allDocs = [], pageToken = "";
@@ -1380,10 +1272,10 @@
         } while (pageToken);
         activeDocs = allDocs;
         renderDocs();
-        sourceStatus.textContent = activeDocs.length ? `✅ ${activeDocs.length} fuente(s) lista(s)` : "Carpeta vacía.";
+        $("sourceStatus").textContent = activeDocs.length ? `✅ ${activeDocs.length} fuente(s) lista(s)` : "Carpeta vacía.";
         updateSourcesBtn();
       } catch (err) {
-        sourceStatus.textContent = "Error: " + err.message;
+        $("sourceStatus").textContent = "Error: " + err.message;
       }
     }
 
@@ -1408,13 +1300,13 @@
         `--${boundary}\r\nContent-Type: ${cleanMime}\r\n\r\n`,
         blob, `\r\n--${boundary}--`
       ]);
-      sourceStatus.textContent = `Subiendo "${fileName}"...`;
+      $("sourceStatus").textContent = `Subiendo "${fileName}"...`;
       let op = await apiJson(`${UPLOAD_BASE}/${storeName}:uploadToFileSearchStore?uploadType=multipart&key=${encodeURIComponent(apiKey)}`, {
         method: "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body: bodyBlob
       });
       let tries = 0;
       while (op && !op.done && op.name && tries < 60) {
-        sourceStatus.textContent = `Indexando "${fileName}"...`;
+        $("sourceStatus").textContent = `Indexando "${fileName}"...`;
         await new Promise(r => setTimeout(r, 1500));
         op = await apiJson(`${API_BASE}/${op.name.replace(/^\/+/, "")}?key=${encodeURIComponent(apiKey)}`);
         tries++;
@@ -1425,17 +1317,17 @@
     async function deleteDoc(docName) {
       if (!confirm("¿Borrar esta fuente?")) return;
       const apiKey = getKey();
-      sourceStatus.textContent = "Borrando...";
+      $("sourceStatus").textContent = "Borrando...";
       try {
         await apiJson(`${API_BASE}/${docName}?force=true&key=${encodeURIComponent(apiKey)}`, { method: "DELETE" });
         await loadSources();
       } catch (err) {
-        sourceStatus.textContent = "Error al borrar: " + err.message;
+        $("sourceStatus").textContent = "Error al borrar: " + err.message;
       }
     }
 
     function renderDocs() {
-      docList.innerHTML = "";
+      $("docList").innerHTML = "";
       activeDocs.forEach(doc => {
         const row = document.createElement("div"); row.className = "doc-item";
         const span = document.createElement("span");
@@ -1444,7 +1336,7 @@
         const del = document.createElement("button");
         del.className = "del-btn"; del.type = "button"; del.textContent = "Borrar";
         del.onclick = () => deleteDoc(doc.name);
-        row.appendChild(span); row.appendChild(del); docList.appendChild(row);
+        row.appendChild(span); row.appendChild(del); $("docList").appendChild(row);
       });
     }
 
@@ -1467,7 +1359,7 @@
     }
 
     async function sendPrompt() {
-      const rawText = promptInput.value.trim();
+      const rawText = $("promptInput").value.trim();
       const imgAttachment = pendingImage;
       const apiKey = getKey();
       if ((!rawText && !imgAttachment) || !apiKey || isLoading) return;
@@ -1476,10 +1368,10 @@
       const { type: qType, text } = analyzePrompt(rawText || defaultImgPrompt);
       const displayQuestion = rawText || "📷 Pregunta en foto";
 
-      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "⏳ Pensando...";
-      promptInput.value = ""; pendingImage = null; updatePendingImageUI();
-      formatDrawer.classList.add("hidden"); displayDrawer.classList.add("hidden");
-      photoDrawer.classList.add("hidden"); displayBtn.classList.remove("open"); indexOpen = false;
+      isLoading = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "⏳ Pensando...";
+      $("promptInput").value = ""; pendingImage = null; updatePendingImageUI();
+      $("formatDrawer").classList.add("hidden"); $("displayDrawer").classList.add("hidden");
+      $("photoDrawer").classList.add("hidden"); $("displayBtn").classList.remove("open"); indexOpen = false;
 
       const loadingMsg = imgAttachment ? "Analizando foto..." : (qType === "combo" ? "Evaluando 1-2-3..." : qType === "comp" ? "Comparando..." : qType === "def" ? "Definiendo..." : "Pensando...");
       const newCard = {
@@ -1490,7 +1382,7 @@
 
       cards.push(newCard); currentCardIdx = cards.length - 1;
       renderDeck("left");
-      deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
 
       const userParts = [];
       if (imgAttachment) userParts.push({ inline_data: { mime_type: imgAttachment.mimeType, data: imgAttachment.base64 } });
@@ -1516,15 +1408,15 @@
         chatHistory.pop();
         newCard.views.original = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        isLoading = false; $("sendBtn").disabled = false; $("sendBtn").textContent = "➤ Enviar";
         renderDeck();
-        deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
     async function runAuditOnCard(card) {
       if (isLoading) return;
-      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "🧠 Auditando...";
+      isLoading = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "🧠 Auditando...";
       card.views.audit = { text: "", cited: [], loading: true, loadingText: "Auditando Pro...", error: null };
       card.activeTab = "audit"; renderDeck();
 
@@ -1549,15 +1441,15 @@
       } catch (err) {
         card.views.audit = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        isLoading = false; $("sendBtn").disabled = false; $("sendBtn").textContent = "➤ Enviar";
         renderDeck();
-        deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
     async function runShortenOnCard(card) {
       if (isLoading) return;
-      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "✂ Resumiendo...";
+      isLoading = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "✂ Resumiendo...";
       card.views.short = { text: "", cited: card.views.original.cited || [], loading: true, loadingText: "Resumiendo...", error: null };
       card.activeTab = "short"; renderDeck();
 
@@ -1571,15 +1463,15 @@
       } catch (err) {
         card.views.short = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        isLoading = false; $("sendBtn").disabled = false; $("sendBtn").textContent = "➤ Enviar";
         renderDeck();
-        deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
     async function runExtendOnCard(card) {
       if (isLoading) return;
-      isLoading = true; sendBtn.disabled = true; sendBtn.textContent = "➕ Extendiendo...";
+      isLoading = true; $("sendBtn").disabled = true; $("sendBtn").textContent = "➕ Extendiendo...";
       card.views.long = { text: "", cited: card.views.original.cited || [], loading: true, loadingText: "Desarrollando en detalle...", error: null };
       card.activeTab = "long"; renderDeck();
 
@@ -1605,30 +1497,31 @@
       } catch (err) {
         card.views.long = { text: "", cited: [], loading: false, error: err.message };
       } finally {
-        isLoading = false; sendBtn.disabled = false; sendBtn.textContent = "➤ Enviar";
+        isLoading = false; $("sendBtn").disabled = false; $("sendBtn").textContent = "➤ Enviar";
         renderDeck();
-        deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
     let fabAction = "down";
     function updateFab() {
-      if (chatView.classList.contains("hidden") || cards.length === 0) { fabBtn.classList.remove("show"); return; }
-      const compRect = composerSec.getBoundingClientRect(), deckRect = deckSection.getBoundingClientRect(), vh = window.innerHeight;
-      if (compRect.top > vh - 30) { fabAction = "down"; fabBtn.textContent = "↓ ✏"; fabBtn.classList.add("show"); }
-      else if (deckRect.bottom < 40) { fabAction = "up"; fabBtn.textContent = "↑ 📄"; fabBtn.classList.add("show"); }
-      else fabBtn.classList.remove("show");
+      const fb = $("fabBtn");
+      if ($("chatView").classList.contains("hidden") || cards.length === 0) { fb.classList.remove("show"); return; }
+      const compRect = $("composerSection").getBoundingClientRect(), deckRect = $("deckSection").getBoundingClientRect(), vh = window.innerHeight;
+      if (compRect.top > vh - 30) { fabAction = "down"; fb.textContent = "↓ ✏"; fb.classList.add("show"); }
+      else if (deckRect.bottom < 40) { fabAction = "up"; fb.textContent = "↑ 📄"; fb.classList.add("show"); }
+      else fb.classList.remove("show");
     }
     window.addEventListener("scroll", updateFab, { passive: true });
-    fabBtn.onclick = () => {
-      if (fabAction === "down") composerSec.scrollIntoView({ behavior: "smooth", block: "start" });
-      else deckSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("fabBtn").onclick = () => {
+      if (fabAction === "down") $("composerSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      else $("deckSection").scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     function updateView() {
       const hasKey = !!getKey();
-      setupView.classList.toggle("hidden", hasKey);
-      chatView.classList.toggle("hidden", !hasKey);
+      $("setupView").classList.toggle("hidden", hasKey);
+      $("chatView").classList.toggle("hidden", !hasKey);
       if (hasKey) {
         loadLocalSyncCache();
         renderDeck();
@@ -1639,137 +1532,37 @@
       updateFab();
     }
 
-    document.getElementById("saveKeyBtn").onclick = () => {
-      const k = document.getElementById("keyInput").value.trim();
+    $("saveKeyBtn").onclick = () => {
+      const k = $("keyInput").value.trim();
       if (!k) return;
       localStorage.setItem(KEY_STORAGE, k);
-      document.getElementById("keyInput").value = "";
+      $("keyInput").value = "";
       updateView();
     };
 
-    topStatusBtn.onclick = () => composerSec.scrollIntoView({ behavior: "smooth", block: "start" });
-    syncNowBtn.onclick = () => pullCloudState(true);
-    prevCardBtn.onclick = () => goToCard(currentCardIdx - 1, "right");
-    nextCardBtn.onclick = () => goToCard(currentCardIdx + 1, "left");
-    counterBtn.onclick = () => { indexOpen = !indexOpen; renderDeck(); };
-    sendBtn.onclick = sendPrompt;
+    $("topStatusBtn").onclick = () => $("composerSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("syncNowBtn").onclick = () => pullCloudState(true);
+    $("prevCardBtn").onclick = () => goToCard(currentCardIdx - 1, "right");
+    $("nextCardBtn").onclick = () => goToCard(currentCardIdx + 1, "left");
+    $("counterBtn").onclick = () => { indexOpen = !indexOpen; renderDeck(); };
+    $("sendBtn").onclick = sendPrompt;
 
-    camPromptBtn.onclick = () => camPromptInput.click();
-    galPromptBtn.onclick = () => {
-      const willOpen = photoDrawer.classList.contains("hidden");
-      formatDrawer.classList.add("hidden");
-      displayDrawer.classList.add("hidden");
-      displayBtn.classList.remove("open");
-      photoDrawer.classList.toggle("hidden", !willOpen);
+    $("camPromptBtn").onclick = () => $("camPromptInput").click();
+    $("galPromptBtn").onclick = () => {
+      const willOpen = $("photoDrawer").classList.contains("hidden");
+      $("formatDrawer").classList.add("hidden");
+      $("displayDrawer").classList.add("hidden");
+      $("displayBtn").classList.remove("open");
+      $("photoDrawer").classList.toggle("hidden", !willOpen);
       if (willOpen) { renderCloudPhotoGallery(); pullCloudState(false); }
     };
-    pickLocalPhotoBtn.onclick = () => galPromptInput.click();
-    takeCloudPhotoBtn.onclick = () => camPromptInput.click();
+    $("pickLocalPhotoBtn").onclick = () => $("galPromptInput").click();
+    $("takeCloudPhotoBtn").onclick = () => $("camPromptInput").click();
 
-    camPromptInput.onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "cam"); camPromptInput.value = ""; };
-    galPromptInput.onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "gal"); galPromptInput.value = ""; };
+    $("camPromptInput").onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "cam"); $("camPromptInput").value = ""; };
+    $("galPromptInput").onchange = (e) => { handlePromptImageSelect(e.target.files?.[0], "gal"); $("galPromptInput").value = ""; };
 
-    sendToWatchOnlyBtn.onclick = async () => {
+    $("sendToWatchOnlyBtn").onclick = async () => {
       if (!pendingImage) return;
-      sendToWatchOnlyBtn.disabled = true; sendToWatchOnlyBtn.textContent = "⏳...";
+      $("sendToWatchOnlyBtn").disabled = true; $("sendToWatchOnlyBtn").textContent = "⏳...";
       await pushCloudState();
-      sendToWatchOnlyBtn.disabled = false; sendToWatchOnlyBtn.textContent = "📲 Al reloj";
-      pendingImage = null; updatePendingImageUI();
-      alert("✅ Foto enviada a la galería del reloj. Toca 🖼 en el reloj para verla.");
-    };
-    clearImgBtn.onclick = () => { pendingImage = null; updatePendingImageUI(); };
-
-    sourcesBtn.onclick = () => {
-      if (getActiveDocCount() === 0) {
-        alert("Aún no tienes fuentes cargadas. Abre '⚙ Fuentes y Ajustes' abajo para subir archivos o fotos.");
-        return;
-      }
-      useSources = !useSources; updateSourcesBtn();
-    };
-    modeBtn.onclick = () => { mode = mode === "fast" ? "smart" : "fast"; applyMode(); };
-
-    formatBtn.onclick = () => {
-      const willOpen = formatDrawer.classList.contains("hidden");
-      displayDrawer.classList.add("hidden"); photoDrawer.classList.add("hidden");
-      displayBtn.classList.remove("open"); formatDrawer.classList.toggle("hidden", !willOpen);
-    };
-    displayBtn.onclick = () => {
-      const willOpen = displayDrawer.classList.contains("hidden");
-      formatDrawer.classList.add("hidden"); photoDrawer.classList.add("hidden");
-      displayDrawer.classList.toggle("hidden", !willOpen); displayBtn.classList.toggle("open", willOpen);
-    };
-    clearBtn.onclick = async () => {
-      if (cards.length > 0 && !confirm("¿Limpiar las respuestas de esta sesión (también en el reloj)?")) return;
-      chatHistory = []; cards = []; currentCardIdx = -1; indexOpen = false;
-      pendingImage = null; updatePendingImageUI();
-      saveLocalSyncCache(); renderDeck();
-      window.scrollTo({ top: 0, behavior: "smooth" }); updateFab();
-      await pushCloudState();
-    };
-
-    document.getElementById("fontDown").onclick = () => { fontSize -= 2; applyFont(); };
-    document.getElementById("fontUp").onclick = () => { fontSize += 2; applyFont(); };
-    wakeBtn.onclick = () => { wakeOn = !wakeOn; syncWakeLock(); };
-    vibBtn.onclick = () => { vibrateOn = !vibrateOn; applyVibrate(); if (vibrateOn) buzz(24); };
-
-    async function processAndUploadFiles(files) {
-      if (isUploading || !files.length) return;
-      isUploading = true; uploadFileBtn.disabled = true; uploadTextBtn.disabled = true; camSourceBtn.disabled = true;
-      try {
-        for (const file of files) {
-          const ext = (file.name.split(".").pop() || "").toLowerCase();
-          const isImg = (file.type && file.type.startsWith("image/")) || ["jpg", "jpeg", "png", "webp", "heic", "heif", "bmp"].includes(ext);
-          if (["m4a", "mp3", "wav", "ogg", "mp4", "mov", "webm"].includes(ext)) {
-            throw new Error(`"${file.name}" es audio/video. Transcríbelo en aistudio.google.com y pégalo abajo.`);
-          }
-          if (["doc", "ppt", "xls"].includes(ext)) {
-            throw new Error(`"${file.name}" es formato Office antiguo (.${ext}). Guárdalo como .${ext}x, .pdf o .md.`);
-          }
-          if (isImg) {
-            sourceStatus.textContent = `📷 Transcribiendo foto "${file.name}"...`;
-            const mdBlob = await extractImageToMarkdownBlob(file);
-            const cleanName = file.name.replace(/\.[^.]+$/, "") + ".md";
-            await uploadBlobToStore(mdBlob, cleanName, "text/markdown");
-          } else if (["docx", "pptx", "xlsx", "odt", "odp"].includes(ext)) {
-            sourceStatus.textContent = `Extrayendo texto de "${file.name}"...`;
-            const mdBlob = await extractOfficeToMarkdown(file, ext);
-            await uploadBlobToStore(mdBlob, file.name, "text/markdown");
-          } else {
-            await uploadBlobToStore(file, file.name, getSafeMimeType(file.name));
-          }
-        }
-        document.getElementById("fileInput").value = "";
-        useSources = true; await loadSources();
-        sourceStatus.textContent = files.length === 1 ? `✅ "${files[0].name}" lista para consultar` : `✅ ${files.length} archivos listos para consultar`;
-      } catch (err) {
-        sourceStatus.textContent = "Error al subir: " + err.message;
-      } finally {
-        isUploading = false; uploadFileBtn.disabled = false; uploadTextBtn.disabled = false; camSourceBtn.disabled = false;
-      }
-    }
-
-    uploadFileBtn.onclick = () => {
-      const files = Array.from(document.getElementById("fileInput").files || []);
-      if (!files.length) { sourceStatus.textContent = "Elige al menos un archivo o foto."; return; }
-      processAndUploadFiles(files);
-    };
-    camSourceBtn.onclick = () => camSourceInput.click();
-    camSourceInput.onchange = (e) => {
-      const files = Array.from(e.target.files || []);
-      camSourceInput.value = "";
-      if (files.length) processAndUploadFiles(files);
-    };
-
-    uploadTextBtn.onclick = async () => {
-      if (isUploading) return;
-      const titleRaw = document.getElementById("noteTitle").value.trim() || ("nota-" + Date.now());
-      const body = document.getElementById("noteBody").value.trim();
-      if (!body) { sourceStatus.textContent = "Pega algún texto primero."; return; }
-      const fileName = /\.(md|txt)$/i.test(titleRaw) ? titleRaw : (titleRaw + ".md");
-      isUploading = true; uploadFileBtn.disabled = true; uploadTextBtn.disabled = true;
-      try {
-        await uploadBlobToStore(new Blob([body], { type: "text/markdown" }), fileName, "text/markdown");
-        document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = "";
-        useSources = true; await loadSources();
-        sourceStatus.textContent = `✅ "${fileName}" lista para consultar`;
-      } catch (err)
