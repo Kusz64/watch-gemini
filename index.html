@@ -1566,3 +1566,132 @@
       if (!pendingImage) return;
       $("sendToWatchOnlyBtn").disabled = true; $("sendToWatchOnlyBtn").textContent = "⏳...";
       await pushCloudState();
+      $("sendToWatchOnlyBtn").disabled = false; $("sendToWatchOnlyBtn").textContent = "📲 Al reloj";
+      pendingImage = null; updatePendingImageUI();
+      alert("✅ Foto enviada a la galería del reloj. Toca 🖼 en el reloj para verla.");
+    };
+    $("clearImgBtn").onclick = () => { pendingImage = null; updatePendingImageUI(); };
+
+    $("sourcesBtn").onclick = () => {
+      if (getActiveDocCount() === 0) {
+        alert("Aún no tienes fuentes cargadas. Abre '⚙ Fuentes y Ajustes' abajo para subir archivos o fotos.");
+        return;
+      }
+      useSources = !useSources; updateSourcesBtn();
+    };
+    $("modeBtn").onclick = () => { mode = mode === "fast" ? "smart" : "fast"; applyMode(); };
+
+    $("formatBtn").onclick = () => {
+      const willOpen = $("formatDrawer").classList.contains("hidden");
+      $("displayDrawer").classList.add("hidden"); $("photoDrawer").classList.add("hidden");
+      $("displayBtn").classList.remove("open"); $("formatDrawer").classList.toggle("hidden", !willOpen);
+    };
+    $("displayBtn").onclick = () => {
+      const willOpen = $("displayDrawer").classList.contains("hidden");
+      $("formatDrawer").classList.add("hidden"); $("photoDrawer").classList.add("hidden");
+      $("displayDrawer").classList.toggle("hidden", !willOpen); $("displayBtn").classList.toggle("open", willOpen);
+    };
+    $("clearBtn").onclick = async () => {
+      if (cards.length > 0 && !confirm("¿Limpiar las respuestas de esta sesión (también en el reloj)?")) return;
+      chatHistory = []; cards = []; currentCardIdx = -1; indexOpen = false;
+      pendingImage = null; updatePendingImageUI();
+      saveLocalSyncCache(); renderDeck();
+      window.scrollTo({ top: 0, behavior: "smooth" }); updateFab();
+      await pushCloudState();
+    };
+
+    $("fontDown").onclick = () => { fontSize -= 2; applyFont(); };
+    $("fontUp").onclick = () => { fontSize += 2; applyFont(); };
+    $("wakeBtn").onclick = () => { wakeOn = !wakeOn; syncWakeLock(); };
+    $("vibBtn").onclick = () => { vibrateOn = !vibrateOn; applyVibrate(); if (vibrateOn) buzz(24); };
+
+    async function processAndUploadFiles(files) {
+      if (isUploading || !files.length) return;
+      isUploading = true; $("uploadFileBtn").disabled = true; $("uploadTextBtn").disabled = true; $("camSourceBtn").disabled = true;
+      try {
+        for (const file of files) {
+          const ext = (file.name.split(".").pop() || "").toLowerCase();
+          const isImg = (file.type && file.type.startsWith("image/")) || ["jpg", "jpeg", "png", "webp", "heic", "heif", "bmp"].includes(ext);
+          if (["m4a", "mp3", "wav", "ogg", "mp4", "mov", "webm"].includes(ext)) {
+            throw new Error(`"${file.name}" es audio/video. Transcríbelo en aistudio.google.com y pégalo abajo.`);
+          }
+          if (["doc", "ppt", "xls"].includes(ext)) {
+            throw new Error(`"${file.name}" es formato Office antiguo (.${ext}). Guárdalo como .${ext}x, .pdf o .md.`);
+          }
+          if (isImg) {
+            $("sourceStatus").textContent = `📷 Transcribiendo foto "${file.name}"...`;
+            const mdBlob = await extractImageToMarkdownBlob(file);
+            const cleanName = file.name.replace(/\.[^.]+$/, "") + ".md";
+            await uploadBlobToStore(mdBlob, cleanName, "text/markdown");
+          } else if (["docx", "pptx", "xlsx", "odt", "odp"].includes(ext)) {
+            $("sourceStatus").textContent = `Extrayendo texto de "${file.name}"...`;
+            const mdBlob = await extractOfficeToMarkdown(file, ext);
+            await uploadBlobToStore(mdBlob, file.name, "text/markdown");
+          } else {
+            await uploadBlobToStore(file, file.name, getSafeMimeType(file.name));
+          }
+        }
+        $("fileInput").value = "";
+        useSources = true; await loadSources();
+        $("sourceStatus").textContent = files.length === 1 ? `✅ "${files[0].name}" lista para consultar` : `✅ ${files.length} archivos listos para consultar`;
+      } catch (err) {
+        $("sourceStatus").textContent = "Error al subir: " + err.message;
+      } finally {
+        isUploading = false; $("uploadFileBtn").disabled = false; $("uploadTextBtn").disabled = false; $("camSourceBtn").disabled = false;
+      }
+    }
+
+    $("uploadFileBtn").onclick = () => {
+      const files = Array.from($("fileInput").files || []);
+      if (!files.length) { $("sourceStatus").textContent = "Elige al menos un archivo o foto."; return; }
+      processAndUploadFiles(files);
+    };
+    $("camSourceBtn").onclick = () => $("camSourceInput").click();
+    $("camSourceInput").onchange = (e) => {
+      const files = Array.from(e.target.files || []);
+      $("camSourceInput").value = "";
+      if (files.length) processAndUploadFiles(files);
+    };
+
+    $("uploadTextBtn").onclick = async () => {
+      if (isUploading) return;
+      const titleRaw = $("noteTitle").value.trim() || ("nota-" + Date.now());
+      const body = $("noteBody").value.trim();
+      if (!body) { $("sourceStatus").textContent = "Pega algún texto primero."; return; }
+      const fileName = /\.(md|txt)$/i.test(titleRaw) ? titleRaw : (titleRaw + ".md");
+      isUploading = true; $("uploadFileBtn").disabled = true; $("uploadTextBtn").disabled = true;
+      try {
+        await uploadBlobToStore(new Blob([body], { type: "text/markdown" }), fileName, "text/markdown");
+        $("noteTitle").value = ""; $("noteBody").value = "";
+        useSources = true; await loadSources();
+        $("sourceStatus").textContent = `✅ "${fileName}" lista para consultar`;
+      } catch (err) {
+        $("sourceStatus").textContent = "Error al guardar texto: " + err.message;
+      } finally {
+        isUploading = false; $("uploadFileBtn").disabled = false; $("uploadTextBtn").disabled = false;
+      }
+    };
+
+    $("refreshDocsBtn").onclick = loadSources;
+    $("syncBtn").onclick = () => {
+      const k = getKey();
+      if (!k) return;
+      location.hash = "key=" + encodeURIComponent(k);
+      alert("Listo. Guarda esta página en Marcadores de Samsung Internet en tu celular.");
+    };
+    $("resetKeyBtn").onclick = () => {
+      if (confirm("¿Borrar la API Key de este dispositivo?")) {
+        localStorage.removeItem(KEY_STORAGE);
+        updateView();
+      }
+    };
+
+    setInterval(() => {
+      if (document.visibilityState === "visible" && getKey()) pullCloudState(false);
+    }, 15000);
+
+    applyFont(); applyTheme(); applyBrightness(); applyVibrate();
+    applyMode(); applyFormat(); updateSourcesBtn(); syncWakeLock(); updateView();
+  </script>
+</body>
+</html>
